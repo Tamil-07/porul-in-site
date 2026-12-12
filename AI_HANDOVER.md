@@ -1,5 +1,13 @@
 # Porul.in AI Handover and Operations Log
 
+## 2026-12-12 — Five new GeM business profiles
+
+[Five simulated inbound calls](research/tender-finder/five-businesses/README.md) yielded five manually reviewed leads beyond the nine. Ten first-page searches missed all five. The [runbook](research/tender-finder/five-businesses/RUNBOOK.md) covers public search experiments, direct checks, a local review queue, three queue tests and the access boundary for future contributors. No change to production coverage, access or deployment.
+
+## 2026-12-12 — Tender finder and bid review pilot
+
+The new local `/gem/` route helps a seller discover a notice, review its requirements and prepare a scoped enquiry. GeM coverage uses selected notices, and TN Tenders lookup uses Reclaim Chennai’s public index. Source-grounded checks and editable review drafts came from caller simulations and an AI product advisor applying published YC guidance. Use `@gem-product-advisor` in the repo’s OpenCode chat to review anonymised pilot outcomes. The scenario results, coverage limits and verification record are in [the tender-finder pilot](research/tender-finder/acceptance.md). Local preview only. Actual seller outcomes await observation.
+
 ## 2026-09-24 - Current product update
 
 Discovery pass: all 14 local indexable pages are covered by sitemap; npm run build now runs scripts/check-discovery.mjs automatically. Added WebPage/contact schema, explicit search/user crawler groups, head/footer sitemap discovery and "Created by Enmiya" footer backlink. Corrected noindex 404 canonical to /404.html. DISCOVERY-READINESS.md records scope, references, validation and live blockers. Live sitemap still lists 10 pages; nothing from this pass was deployed. Existing dependency audit warnings require a separate security assessment and tested toolchain upgrade.

@@ -1,0 +1,75 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import "@/styles/tender-finder.css";
+
+const gemPortal = "https://bidplus.gem.gov.in/all-bids";
+const tnPortal = "https://tntenders.gov.in/";
+---
+<BaseLayout layout="catalog" title="Tender finder for GeM and Tamil Nadu tenders" description="Find tender notices by product, service and place of work. Check the buyer, closing time and source before asking Porul about a bid.">
+  <div class="finder wrap">
+    <header class="finder-intro">
+      <div>
+        <a class="finder-back" href="/gem-services/">GeM support</a>
+        <h1>Find tenders for your business.</h1>
+        <p>Start with the product you sell or the work you do. Check who is buying, where the work is and when bids close.</p>
+      </div>
+      <form id="finder-form" hidden>
+        <label for="trade">What do you supply or do?</label>
+        <input id="trade" name="query" required maxlength="160" placeholder="e.g. pump sets, impellers" />
+        <details class="finder-filters"><summary id="filter-toggle">Filter by portal, work type or location</summary>
+        <div class="finder-fields">
+          <div><label for="portal">Search in</label>
+            <select id="portal" name="portal"><option value="all">Both portals</option><option value="GeM">GeM</option><option value="TN Tenders">TN Tenders</option></select>
+          </div>
+          <div><label for="scope">Type of work</label>
+            <select id="scope" name="scope"><option value="all">Any type</option><option value="supply">Supply of goods</option><option value="service">Services</option><option value="works">Works contracts</option></select>
+          </div>
+          <div><label for="place">Work location <small>(optional)</small></label>
+            <input id="place" name="place" maxlength="80" placeholder="Any location" />
+          </div>
+        </div>
+        </details>
+        <button type="submit" class="button">Find tenders</button>
+        <p class="fine">Search covers selected GeM notices. For TN tenders, your browser sends product keywords and work type to the independent Reclaim Chennai index.</p>
+      </form>
+      <noscript><p>Use the official portal links below to search by product, service or tender ID.</p></noscript>
+    </header>
+    <section id="finder-shortlist" hidden></section>
+    <div class="finder-desk">
+      <section class="finder-results" aria-labelledby="result-title" id="results" hidden>
+        <h2 tabindex="-1" id="result-title">Selected notices</h2>
+        <p id="result-status" role="status" class="finder-status"></p>
+        <p id="search-help" hidden><a>Ask Porul about this search</a></p>
+        <div id="notice-list"></div>
+        <button type="button" id="more-notices" class="button" hidden>Show more notices</button>
+      </section>
+      <aside class="finder-guide">
+        <section>
+          <h2>Search the official portals</h2>
+          <p>Use a product name or a notice ID. Check the latest closing time and any changes there.</p>
+          <div id="portal-terms" hidden><p>Copy a keyword to try on either portal.</p><div id="keyword-buttons"></div><p class="fine" id="keyword-status" role="status"></p></div>
+          <a href={gemPortal}>GeM bid search</a>
+          <a href={tnPortal}>Tamil Nadu eProcurement</a>
+        </section>
+        <section>
+          <h2>Already have a notice?</h2>
+          <p>Bring the ID and closing time from either portal to Porul for a scope review.</p>
+          <a href="/enquire/?service=bid">Discuss a GeM bid</a>
+          <a href="/enquire/?service=tn-tender">Discuss a TN tender</a>
+        </section>
+        <section>
+          <h2>Before you bid</h2>
+          <ul><li>Check the specification, quantity and delivery site.</li><li>Read the experience, turnover and deposit conditions.</li><li>Open each corrigendum for changes to terms or dates.</li></ul>
+        </section>
+        <section class="fine">
+          <h2>Where notices come from</h2>
+          <p>Porul includes a selection of buyer notices. TN search also checks up to 100 records per keyword from the <a href="https://tenders.reclaimchennai.city/">independent TN Tenders Mirror</a>. Portal coverage is partial.</p>
+        </section>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import "@/scripts/tender-finder";
+</script>

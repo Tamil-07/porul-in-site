@@ -1,0 +1,7 @@
+[
+  {"id":"print","business":"Chennai commercial offset printer","capability":"Printed books, registers and forms; supply or print service","reach":"India","exclude":"Printer hardware and manpower outsourcing","keywords":["printing of books","printed registers"]},
+  {"id":"furniture","business":"Coimbatore institutional furniture manufacturer","capability":"Desks, chairs and storage, including assembly","reach":"India","exclude":"IT equipment and civil fit-outs","keywords":["office chair","steel almirah"]},
+  {"id":"vehicles","business":"Chennai passenger vehicle hire operator","capability":"Chauffeur-driven passenger cars","reach":"Tamil Nadu and Puducherry","exclude":"Vehicle sales, goods transport and self-drive rentals","keywords":["monthly basis cab","hiring of passenger vehicles"]},
+  {"id":"catering","business":"Tamil Nadu institutional catering firm","capability":"Onsite canteens and prepared meal service","reach":"Tamil Nadu","exclude":"Ingredient supply and pantry staffing alone","keywords":["canteen service","catering service"]},
+  {"id":"cleaning","business":"Tiruppur janitorial goods distributor","capability":"Floor cleaner, liquid handwash and brooms","reach":"India","exclude":"Cleaning staff and pest control","keywords":["floor cleaner","liquid hand wash"]}
+]

@@ -40,6 +40,7 @@ const interests = [
         <label class="full" id="gem-status-field" for="status" hidden>Current GeM status <span class="fine">Required</span><select id="status" name="status" disabled aria-describedby="status-error"><option value="">Select your status</option><option>Not registered yet</option><option>Registration is incomplete</option><option>Registered, need catalogue help</option><option>Registered, need bid assistance</option><option>Not sure / not applicable</option></select><span id="status-error" class="field-error" hidden></span></label>
         <label class="full" for="details"><span id="details-label">Your requirement and any deadline</span> <span class="fine">Required</span><textarea id="details" name="details" rows="5" required maxlength="700" aria-describedby="details-help details-error"></textarea><span id="details-error" class="field-error" hidden></span></label>
       </div>
+        <p id="tender-finder-link" class="fine full" hidden>Looking for a bid? <a href="/gem/">Find tenders for your business</a>.</p>
       <p id="details-help" class="fine">For a tender, include the official link or ID and closing date. Do not include passwords, OTPs, DSC PINs, identity or bank documents, or financial amounts.</p>
       <p class="fine">Nothing is sent automatically or saved in browser storage. Preparing the draft keeps your details on this page. Opening a draft passes the message to WhatsApp or your email app. Read our <a href="/privacy/">enquiry privacy notice</a>.</p>
       <button class="button" type="submit">Prepare enquiry</button>
@@ -57,6 +58,7 @@ const interests = [
 <script>
   import { whatsappUrl } from "@/data/contact";
   import { benefitsLines, fieldState } from "@/lib/enquiry.mjs";
+  import { tenderEnquiryText, searchEnquiryText } from "@/lib/tender-enquiry.mjs";
   const form = document.querySelector<HTMLFormElement>("#enquiry-form");
   const result = document.querySelector<HTMLElement>("#enquiry-result");
   const message = document.querySelector<HTMLTextAreaElement>("#enquiry-message");
@@ -72,8 +74,15 @@ const interests = [
     const service = field("service") as HTMLSelectElement;
     const method = field("contact-method") as HTMLSelectElement;
     const contact = field("contact-value") as HTMLInputElement;
-    const selected = new URLSearchParams(location.search).get("service");
+    const params = new URLSearchParams(location.search);
+    const selected = params.get("service");
     if (selected && Array.from(service.options).some(option => option.value === selected)) service.value = selected;
+    const details = field("details");
+    const searchText = searchEnquiryText(selected, location.hash.slice(1));
+    const noticeText = tenderEnquiryText(params) || searchText;
+    if (searchText) history.replaceState(null, "", location.pathname + location.search);
+    let filledFromNotice = Boolean(noticeText && !details.value);
+    if (filledFromNotice) details.value = noticeText;
     let attempted = false;
     let draftVersion = 0;
     const invalidateDraft = () => {
@@ -84,6 +93,8 @@ const interests = [
       if (copyStatus) copyStatus.textContent = "";
     };
     const syncFields = () => {
+      const finder = document.querySelector<HTMLElement>("#tender-finder-link");
+      if (finder) finder.hidden = !["bid", "tn-tender"].includes(service.value);
       const needsStatus = ["gem", "registration", "catalogue", "dsc", "bid"].includes(service.value);
       field("status").disabled = !needsStatus; field("status").required = needsStatus;
       const statusWrapper = document.querySelector<HTMLElement>("#gem-status-field");
@@ -132,7 +143,20 @@ const interests = [
       return summary.hidden;
     };
     syncFields();
-    const onEdit = () => { invalidateDraft(); syncFields(); if (attempted) validate(); };
+    const onEdit = (event: Event) => {
+      if (event.target === details) filledFromNotice = false;
+      if (event.target === service && service.value !== selected && noticeText) {
+        if (filledFromNotice && details.value === noticeText) details.value = "";
+        filledFromNotice = false;
+        const url = new URL(location.href);
+        url.searchParams.set("service", service.value);
+        for (const key of ["notice", "closes", "fit"]) url.searchParams.delete(key);
+        history.replaceState(null, "", url);
+      }
+      invalidateDraft();
+      syncFields();
+      if (attempted) validate();
+    };
     form.addEventListener("input", onEdit); form.addEventListener("change", onEdit);
     form.addEventListener("submit", event => {
       event.preventDefault(); attempted = true;

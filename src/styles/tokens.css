@@ -200,6 +200,12 @@
   --grid-two: repeat(2, minmax(0, 1fr));
   --grid-four: repeat(4, minmax(0, 1fr));
   --grid-pair: var(--grid-one);
+  --grid-introduction: var(--grid-one);
+  --home-display: clamp(2.75rem, 10.5vw, 4rem);
+  --home-leading: 1.04;
+  --home-tracking: -.035em;
+  --home-title-measure: 11ch;
+  --home-copy-measure: 40ch;
   --grid-palette: var(--grid-one);
   --nav-wide-display: none;
   --nav-compact-display: flex;
@@ -324,4 +330,15 @@
   --leading-body: var(--leading-tamil-ui);
   --leading-control: var(--leading-tamil-ui);
   --leading-meta: var(--leading-tamil-ui);
+}
+
+
+@media (min-width: 48rem) {
+  :root { --home-display: 4.75rem; }
+}
+@media (min-width: 64rem) {
+  :root {
+    --home-display: clamp(4rem, 6.5vw, 5.75rem);
+    --grid-introduction: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
 }

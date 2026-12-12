@@ -1,0 +1,60 @@
+const endpoint = 'https://api.reclaim.city/tenders/v1/tenders';
+const categories = new Map([['supply', 'Goods'], ['service', 'Services'], ['works', 'Works']]);
+const scopes = new Map(Array.from(categories, ([scope, category]) => [category, scope]));
+const noticeId = /^\d{4}_[a-z0-9][a-z0-9-]{0,39}_\d{1,12}_\d{1,4}$/i;
+
+// The API documents unzoned portal times as India Standard Time.
+function portalTime(value) {
+  if (typeof value !== 'string' || value !== value.trim()) return '';
+  const match = /^(\d{4}-\d{2}-\d{2})T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d{1,3})?)?(Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)?$/.exec(value);
+  if (!match) return '';
+  const day = new Date(match[1] + 'T00:00:00Z');
+  if (Number.isNaN(day.getTime()) || day.toISOString().slice(0, 10) !== match[1]) return '';
+  return match[2] ? value : value + '+05:30';
+}
+
+function normalize(row, category, now, checked) {
+  if (row?.portal !== 'tntenders' || row.status !== 'live' || row.cancelled_at || row.awarded_at || row.awarded_to) return null;
+  if (typeof row.tender_id !== 'string' || row.tender_id !== row.tender_id.trim() || !noticeId.test(row.tender_id)) return null;
+  const scope = scopes.get(row.category);
+  if (!scope || (category && row.category !== category)) return null;
+  const deadline = portalTime(row.closing_at);
+  if (!(Date.parse(deadline) > now)) return null;
+  const title = typeof row.title === 'string' ? row.title.trim() : '';
+  if (!title) return null;
+  if (!Number.isSafeInteger(row.corrigendum_count) || row.corrigendum_count < 0) return null;
+  return {
+    id: row.tender_id, portal: 'TN Tenders', title, terms: [title], scope, deadline,
+    place: typeof row.location === 'string' ? row.location.trim() : '',
+    buyer: typeof row.organisation === 'string' ? row.organisation.trim() : '',
+    source: 'https://tenders.reclaimchennai.city/tender/' + row.tender_id,
+    checked, index: true,
+    amendments: row.corrigendum_count,
+  };
+}
+
+export async function fetchTnNotices(term, scope, signal) {
+  const query = String(term ?? '').trim();
+  if (!query) return [];
+  const url = new URL(endpoint);
+  url.search = new URLSearchParams({ q: query, status: 'live', sort: 'relevance', limit: '100' }).toString();
+  const category = categories.get(scope);
+  if (category) url.searchParams.set('category', category);
+  const response = await fetch(url, { signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
+  if (!response.ok) throw new Error(`Tamil Nadu index responded with HTTP ${response.status}.`);
+  const body = await response.json();
+  if (!Array.isArray(body?.results)) throw new Error('Tamil Nadu index response is missing its results list.');
+  if (body.results.length && !body.results.some(row => row && typeof row.tender_id === 'string' && typeof row.status === 'string')) {
+    throw new Error('Tamil Nadu index returned unrecognised records.');
+  }
+  const now = Date.now();
+  const checked = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).format(now);
+  const notices = new Map();
+  for (const row of body.results.slice(0, 100)) {
+    const notice = normalize(row, category, now, checked);
+    if (notice) notices.set(notice.id, notice);
+  }
+  return [...notices.values()];
+}

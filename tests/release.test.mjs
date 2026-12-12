@@ -116,7 +116,7 @@ test("all generated internal links, fragments and assets resolve", async () => {
     const file=route.endsWith(".html")?route:route+"index.html";
     documents.set(route,walk(parse(await readFile(new URL("../dist"+file,import.meta.url),"utf8"))));
   }
-  const catalogRoutes=new Set(["/","/msme-benefits/","/gem-services/","/digital-signature-for-gem/","/stories/","/intelligence/","/the-room/","/sponsor/","/ta/","/404.html"]);
+  const catalogRoutes=new Set(["/gem/","/","/msme-benefits/","/gem-services/","/digital-signature-for-gem/","/stories/","/intelligence/","/the-room/","/sponsor/","/ta/","/404.html"]);
   for(const [route,nodes] of documents) {
     const expectedMode=["/enquire/","/contact/","/share-your-story/"].includes(route)?"form"
       :catalogRoutes.has(route)?"catalog"
