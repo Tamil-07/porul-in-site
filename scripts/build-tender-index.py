@@ -9,11 +9,11 @@ import shutil
 import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 IST = timezone(timedelta(hours=5, minutes=30))
 BASE = "https://tenders.reclaimchennai.city/bulk/v1/"
-MANIFEST = "https://api.reclaim.city/tenders/v1/bulk"
+MANIFEST = BASE + "manifest.json"
 ID = re.compile(r"\d{4}_[a-zA-Z0-9][a-zA-Z0-9-]{0,39}_\d{1,12}_\d{1,4}")
 
 
@@ -23,7 +23,9 @@ def instant(value):
 
 
 def download(url, target):
-    with urlopen(url, timeout=90) as response, target.open("wb") as output:
+    print("Fetching", url, flush=True)
+    request = Request(url, headers={"User-Agent": "PorulTenderFinder/1.0 (+https://porul.in/gem/)"})
+    with urlopen(request, timeout=90) as response, target.open("wb") as output:
         shutil.copyfileobj(response, output)
 
 
