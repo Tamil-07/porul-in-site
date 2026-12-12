@@ -1,5 +1,9 @@
 # Porul.in AI Handover and Operations Log
 
+## 2026-12-12 — Bid preparation and submission pilot plan
+
+The [30-day product discussion](research/tender-finder/planning/README.md) starts with the caller’s chosen bid. The linked call sheet, practitioner exercise and team briefs are templates. Confirm TN works delivery capacity before committing to a live case. Keep completed records private. No engineering, recruitment, customer outreach or access changes were authorised by this planning exercise.
+
 ## 2026-12-12 — TN search performance and release warning
 
 [Live search, measurements, daily refresh and incident report](research/tender-finder/construction/SPEED.md). Local filtering uses a dated public index with a static backup. Three production trials met the three-second target. The optional keyword check can still be slow. Cloudflare auto-deploys the older website on main, even for workflow-only pushes. The previous version was restored before the scoped release. Avoid further main pushes until the website sources and production build are reconciled. Engineering is paused for the contractor roadmap discussion.
