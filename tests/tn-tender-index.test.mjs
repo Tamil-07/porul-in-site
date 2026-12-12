@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fetchTnNotices } from '../src/lib/tn-tender-index.mjs';
+import { fetchTnNotices, readSnapshot, mergeNotice } from '../src/lib/tn-tender-index.mjs';
 
 // Synthetic rows, deliberately dated far ahead of the current feed.
 const row = {
@@ -67,4 +67,31 @@ test('an unavailable or broken index is distinguishable from zero matches', asyn
   assert.deepEqual(await fetchTnNotices('pumps'), []);
   assert.deepEqual(await fetchTnNotices('   '), []);
   assert.equal(fetch.mock.callCount(), 4);
+});
+
+const item = [row.tender_id, row.category, row.closing_at, row.title, row.location, row.organisation, 200, 2];
+const data = {asOf:'2099-06-04T20:00:00Z', rows:[item]};
+const timestamp = Date.parse(data.asOf);
+
+test('dated copy uses IST and rejects bad IDs, expired notices, future, stale or empty data', () => {
+  const copy = readSnapshot({...data,rows:[item, ['../bad',...item.slice(1)],{}]}, timestamp);
+  assert.equal(copy.notices.length, 1);
+  assert.equal(copy.checked,'2099-06-05');
+  assert.equal(copy.notices[0].deadline,'2099-06-05T12:00:00+05:30');
+  assert.equal(readSnapshot(data, Date.parse('2099-06-05T06:30:00Z')), null);
+  assert.equal(readSnapshot(data,timestamp-1), null);
+  assert.equal(readSnapshot({...data,asOf:'2099-06-01T20:00:00Z'},timestamp), null);
+  assert.equal(readSnapshot({asOf:data.asOf,rows:[]}, timestamp), null);
+});
+
+test('same revision keeps reviewed location and changed terms supersede it', () => {
+  const [record] = readSnapshot(data,timestamp).notices;
+  const reviewed = {...record,place:'Egmore, Chennai'};
+  const records = new Map([[record.id,reviewed]]);
+  mergeNotice(records, record);
+  assert.equal(records.get(record.id), reviewed);
+  mergeNotice(records, {...record,amendments:3});
+  assert.equal(records.get(record.id).amendments,3);
+  mergeNotice(records, {...record,amendments:3,value:300});
+  assert.equal(records.get(record.id).value,300);
 });

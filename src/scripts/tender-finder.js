@@ -5,7 +5,7 @@ import { trades, constructionResults } from '../lib/construction.mjs';
 import { forgetChangedNotice, initShortlist, shortlistButton, invalidateShortlistCopy } from './tender-shortlist.js';
 import { tenderNotices } from '../data/tender-notices.mjs';
 import { indexSearchTerms, searchTenders } from '../lib/tender-discovery.mjs';
-import { fetchTnNotices } from '../lib/tn-tender-index.mjs';
+import { fetchTnNotices, mergeNotice, readSnapshot } from '../lib/tn-tender-index.mjs';
 
 const form = document.querySelector('#finder-form');
 const worksForm = document.querySelector('#works-form');
@@ -57,7 +57,7 @@ function noticeCard({notice, matchedTerms}) {
   if (matchedTerms.length) card.append(element('p', 'Matched on ' + matchedTerms.join(', '), 'notice-evidence'));
   const checked = dateOnly.format(new Date(notice.checked + 'T12:00:00+05:30'));
   const mirror = new URL(notice.source).hostname === 'tenders.reclaimchennai.city';
-  const provenance = notice.index ? 'Index retrieved ' : mirror ? 'Indexed record reviewed ' : 'Buyer notice reviewed ';
+  const provenance = notice.snapshot ? 'TN index dated ' : notice.index ? 'Index retrieved ' : mirror ? 'Indexed record reviewed ' : 'Buyer notice reviewed ';
   let evidence = provenance + checked + '.';
   if (notice.amendments) evidence += ' ' + notice.amendments + (notice.amendments === 1 ? ' corrigendum listed.' : ' corrigenda listed.');
   card.append(element('p', evidence, 'fine'));
@@ -110,6 +110,50 @@ function noticeCard({notice, matchedTerms}) {
   });
   card.append(checklist, actions);
   return card;
+}
+
+const updates = document.querySelector('#update-search');
+const checkNew = updates.querySelector('button');
+// Load once per page. Only the public file name goes to GitHub, never filters.
+const dailyUrl = 'https://raw.githubusercontent.com/Tamil-07/porul-in-site/gem-index/tn.json';
+const releaseUrl = '/tender-index/tn.json';
+const maxAge = 72 * 3600000;
+let latest;
+let loading;
+let started = 0;
+
+async function loadIndex(url) {
+  const controller = new AbortController();
+  const timeout = setTimeout(()=>controller.abort(), 8000);
+  try {
+    const response = await fetch(url, {signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer'});
+    if (!response.ok) return null;
+    const copy = readSnapshot(await response.json());
+    if (copy && (!latest || latest.stamp < copy.stamp)) latest = copy;
+    return copy;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+function warmIndex() {
+  started = Date.now();
+  const daily = loadIndex(dailyUrl);
+  // Give slow networks a head start on the on-site backup.
+  const backup = Promise.race([daily, new Promise(resolve => setTimeout(resolve, 1100))])
+    .then(copy => copy || loadIndex(releaseUrl));
+  loading = Promise.race([daily.then(copy => copy || backup), backup.then(copy => copy || daily)]);
+}
+warmIndex();
+
+async function currentIndex() {
+  if (Date.now()-started > 3600000) warmIndex();
+  const usable = () => latest && Date.now()-latest.stamp < maxAge ? latest : null;
+  if (usable()) return latest;
+  await loading;
+  return usable();
 }
 
 let activeRequest;
@@ -167,6 +211,8 @@ function selectedNotices() {
 function cancelSearch() {
   activeRequest?.abort();
   activeRequest = undefined;
+  updates.hidden = true;
+  checkNew.onclick = null;
 }
 for (const target of [form,worksForm]) target.addEventListener('input', () => {
   trade.setCustomValidity('');
@@ -239,51 +285,74 @@ async function search(event) {
   if (construction) offerSearchHelp();
   const request = new AbortController();
   activeRequest = request;
-  status.textContent = construction
-    ? 'Checking the Tamil Nadu index… You can review projects as they appear.'
-    : 'Checking the Tamil Nadu index…';
-  const timeout = setTimeout(() => request.abort(), construction ? 22000 : 12000);
-  try {
-    const records = new Map(selection.map(notice => [notice.id, notice]));
-    const filtered = () => filter([...records.values()].filter(n=>!changedIds.has(n.id)));
-    const lookups = await Promise.allSettled(keywords.map(async term => {
-      const notices = await fetchTnNotices(term, filters.scope, request.signal);
-      if (activeRequest !== request) return;
-      for (const notice of notices) {
-        const old = records.get(notice.id);
-        // Preserve a reviewed description or an already open check for the same revision.
-        const unchanged = (old?.trade || old?.index) &&
-          Date.parse(old.deadline)===Date.parse(notice.deadline) &&
-          (old.amendments || 0)===notice.amendments && old.value===notice.value;
-        if (!unchanged) records.set(notice.id, notice);
-      }
-      if (construction) refreshProjects(filtered().matches);
-    }));
-    if (activeRequest !== request) return;
-    const failures = lookups.filter(result=>result.status==='rejected').length;
+  status.textContent = 'Loading the TN index…';
+  const copy = await currentIndex();
+  if (activeRequest !== request) return;
+  const records = new Map(selection.map(notice => [notice.id, notice]));
+  if (copy) {
+    const copyIds = new Set(copy.notices.map(n=>n.id));
+    for (const notice of copy.notices) {
+      const reviewed = records.get(notice.id);
+      if (reviewed && reviewed.checked > copy.checked) continue;
+      mergeNotice(records,notice);
+    }
+    // A newer archive can omit a withdrawn notice. Avoid reviving it from a review.
+    for (const notice of selection) {
+      if (notice.portal === 'TN Tenders' && notice.checked < copy.checked &&
+          records.get(notice.id) === notice && !copyIds.has(notice.id)) records.delete(notice.id);
+    }
+  }
+  const filtered = () => filter([...records.values()].filter(n=>!changedIds.has(n.id)));
+  const source = copy ? ' TN index as of '+dateTime.format(copy.stamp)+' IST. Coverage is partial.'
+    : ' The dated TN index is unavailable.';
+
+  function render(failures = null) {
     const {matches, over, unknown} = filtered();
-    if (construction) refreshProjects(matches);
-    else replaceRows(matches);
+    refreshProjects(matches);
     let message = matches.length === 1 ? '1 possible match.' : matches.length + ' possible matches.';
-    if (!matches.length) message = 'No matches in the notices checked. Coverage is partial. Try a broader term or use the official portal links.';
-    if (failures === lookups.length) {
-      message = matches.length ? message + ' The TN index is unavailable. Showing selected notices only.' : 'The TN index is unavailable and no selected notices match. Try again or use the official portals.';
-    } else if (failures) message += ' Some TN keyword searches were unavailable.';
+    if (!matches.length) message = construction
+      ? 'No matches in the notices checked. Try a nearby town or another type of work.'
+      : 'No matches in the notices checked. Try a broader term or the official portals.';
+    if (!copy && (failures === null || failures === keywords.length)) {
+      message = 'Only selected notices checked. '+message;
+    }
+    message += source;
+    if (failures === keywords.length) message += ' Updates unavailable. Try again or verify on TN Tenders.';
+    else if (failures) message += ' Some TN keyword searches were unavailable.';
+    else if (failures === 0) message += ' Also checked the latest keyword results.';
     if (construction) {
-      if (failures!==lookups.length && !matches.length) {
-        message = 'No projects matched in the notices checked. Coverage is partial. Try a nearby town or another type of work.';
-        if (failures) message += ' Some searches were unavailable.';
-      }
       if (over) message += ' Excluded '+over+' above your limit.';
       if (unknown) message += ' '+unknown+' with no listed value shown last.';
       if (filters.place.trim()) message += ' Some notices list only a town or neighbourhood.';
     }
     status.textContent = message;
     if (!construction && !matches.length) offerSearchHelp();
-  } finally {
-    clearTimeout(timeout);
-    if (activeRequest === request) activeRequest = undefined;
   }
+  render();
+  updates.hidden = false;
+  checkNew.disabled = false;
+  checkNew.onclick = async () => {
+    checkNew.disabled = true;
+    status.textContent = 'Checking for updates… You can still review the results below.' + source;
+    const refresh = new AbortController();
+    const stop = () => refresh.abort();
+    request.signal.addEventListener('abort', stop, {once:true});
+    const timeout = setTimeout(stop, construction ? 22000 : 12000);
+    try {
+      const lookups = await Promise.allSettled(keywords.map(async term => {
+        const notices = await fetchTnNotices(term, filters.scope, refresh.signal);
+        if (activeRequest !== request) return;
+        for (const notice of notices) mergeNotice(records,notice);
+        if (construction) refreshProjects(filtered().matches);
+      }));
+      if (activeRequest !== request) return;
+      render(lookups.filter(result=>result.status==='rejected').length);
+      checkNew.disabled = false;
+    } finally {
+      clearTimeout(timeout);
+      request.signal.removeEventListener('abort', stop);
+    }
+  };
 }
 more.addEventListener('click', showPage);
 form.addEventListener('submit', search);

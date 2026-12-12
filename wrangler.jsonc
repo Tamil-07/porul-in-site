@@ -13,7 +13,7 @@
   "assets": {
     "binding": "ASSETS",
     "directory": "dist",
-    "run_worker_first": true,
+    "run_worker_first": ["/*", "!/tender-index/tn.json"],
     "not_found_handling": "404-page"
   }
 }

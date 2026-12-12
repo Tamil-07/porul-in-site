@@ -79,3 +79,29 @@ export async function fetchWorkDetails(notice, signal) {
   return {...current, deposit, days:Number.isInteger(days) && days>0 ? days : null,
     registration: typeof registration==='string' && !/^(?:na|n\/a|nil|-)$/i.test(registration.trim()) ? registration.trim().slice(0,100) : ''};
 }
+
+// Reuse the live adapter so IDs, times, categories and source links obey
+// exactly the same rules for a dated copy and an individual lookup.
+export function readSnapshot(data, now = Date.now()) {
+  const stamp = Date.parse(data?.asOf);
+  if (!(stamp <= now && now - stamp < 72*3600000) || !Array.isArray(data.rows)) return null;
+  const checked = new Date(stamp + 19800000).toISOString().slice(0,10);
+  const notices = [];
+  for (const row of data.rows) {
+    if (!Array.isArray(row) || row.length !== 8) continue;
+    const [tender_id, category, closing_at, title, location, organisation, value_inr, corrigendum_count] = row;
+    const notice = normalize({portal:'tntenders', status:'live', tender_id, category, closing_at,
+      title, location, organisation, value_inr, corrigendum_count}, null, now, checked);
+    if (notice) notices.push({...notice, snapshot:true});
+  }
+  return notices.length ? {stamp, checked, notices} : null;
+}
+
+export function mergeNotice(records, notice) {
+  const old = records.get(notice.id);
+  // Keep reviewed locations, clauses and open fit controls for the same revision.
+  if (old && old.scope === notice.scope &&
+      Date.parse(old.deadline) === Date.parse(notice.deadline) &&
+      (old.amendments || 0) === notice.amendments && old.value === notice.value) return;
+  records.set(notice.id, notice);
+}

@@ -1,6 +1,6 @@
 # Construction pilot for /gem/
 
-12 December 2026 · [Live pilot](https://porul.in/gem/) for the next two or three inbound construction callers. See the [post-deployment audit](AUDIT.md) and [release record](RELEASE.md). The AI product advisor, product reviewer and portal researcher simulated contractors and a material dealer. No customer has been interviewed or qualified by these tests.
+12 December 2026 · [Live pilot](https://porul.in/gem/) for the next two or three inbound construction callers. See the [current search performance and refresh runbook](SPEED.md), [post-deployment audit](AUDIT.md) and [release record](RELEASE.md). The AI product advisor, product reviewer and portal researcher simulated contractors and a material dealer. No customer has been interviewed or qualified by these tests.
 
 ## Use it on a call
 
@@ -34,7 +34,9 @@ Both PWD notices call for turnover evidence for three years, work in hand and st
 
 Construction is the default on /gem/. The goods and services view retains selected GeM records and TN search, also accessible at /gem/#goods. No live GeM feed was added. See [the independent GeM experiment](../five-businesses/README.md).
 
-The browser queries the [independent TN Tenders Mirror](https://tenders.reclaimchennai.city/) for up to three fixed Works phrases, 100 live rows each. No external call on initial render. It deduplicates by ID, filters on title and listed site, excludes known amounts above the ceiling and puts unknown values last. It can miss synonyms and projects outside that slice. “All civil works” samples the supported trades. End users should check original documents for incidental title matches and combined scope. The service receives work keywords and category but neither the site nor ceiling filter. A search enquiry includes the site as editable text. No new Worker route, scheduled task, database or tracking.
+The browser downloads a dated TN index on page load from the public gem-index branch, with a static Porul backup. It filters locally by title, site and project ceiling. Unknown amounts appear last. Coverage is partial. A district search can miss a notice that only names a village. “All civil works” covers the supported trades. Verify incidental title matches and combined scope in the buyer documents.
+
+“Check for newer TN notices” sends up to three keywords and category to the [independent TN Tenders Mirror](https://tenders.reclaimchennai.city/). It can add or revise matches from up to 100 results per keyword. Missing results in this limited lookup cannot prove a withdrawal. Site and ceiling filters stay local. A search enquiry includes the site as editable text.
 
 Opening a works checklist requests that tender's indexed details, including EMD, class and duration. Changed deadlines, amendment counts, known value differences and inactive notices stop the review and remove the stale shortlist entry. Missing information, stale mirrors and offline lookups still need an official check. Session answers and shortlist are in memory. Review URLs carry a tender ID, closing time and compact answer codes. A review request does not commit Porul to execute a TN bid.
 

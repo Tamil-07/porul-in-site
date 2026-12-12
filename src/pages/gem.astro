@@ -42,7 +42,7 @@ const tnPortal = "https://tntenders.gov.in/";
             </div>
           </div>
           <button type="submit" class="button">Find construction tenders</button>
-          <p class="fine">Searches TN Tenders via Reclaim Chennai. Site and value filters stay in your browser.</p>
+          <p class="fine">Searches a dated TN Tenders index from Reclaim Chennai. Site and value filters stay in your browser.</p>
         </form>
         <form id="finder-form" hidden>
           <label for="trade">What do you supply or do?</label>
@@ -61,7 +61,7 @@ const tnPortal = "https://tntenders.gov.in/";
           </div>
           </details>
           <button type="submit" class="button">Find tenders</button>
-          <p class="fine">Search covers selected GeM notices. For TN tenders, your browser sends product keywords and work type to the independent Reclaim Chennai index.</p>
+          <p class="fine">Search covers selected GeM bids and a dated TN index. Checking for updates sends keywords and work type to Reclaim Chennai.</p>
         </form>
       </div>
       <noscript><p>Use the official portal links below to search by product, service or tender ID.</p></noscript>
@@ -71,6 +71,7 @@ const tnPortal = "https://tntenders.gov.in/";
       <section class="finder-results" aria-labelledby="result-title" id="results" hidden>
         <h2 tabindex="-1" id="result-title">Selected notices</h2>
         <p id="result-status" role="status" class="finder-status"></p>
+        <p id="update-search" hidden><button type="button" class="button">Check for newer TN notices</button></p>
         <p id="search-help" hidden><a>Ask Porul about this search</a></p>
         <div id="notice-list"></div>
         <button type="button" id="more-notices" class="button" hidden>Show more notices</button>
@@ -105,7 +106,7 @@ const tnPortal = "https://tntenders.gov.in/";
         </section>
         <section class="fine">
           <h2>Where notices come from</h2>
-          <p>Porul includes a selection of buyer notices. TN search also checks up to 100 records per keyword from the <a href="https://tenders.reclaimchennai.city/">independent TN Tenders Mirror</a>. Portal coverage is partial.</p>
+          <p>Porul includes a selection of buyer notices. Checking for updates searches up to 100 records per keyword from the <a href="https://tenders.reclaimchennai.city/">independent TN Tenders Mirror</a>. Portal coverage is partial.</p>
         </section>
       </aside>
     </div>

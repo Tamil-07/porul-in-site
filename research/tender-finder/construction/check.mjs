@@ -15,6 +15,11 @@ try {
     location:'Madurai',organisation:'Test division',value_inr:200000,corrigendum_count:0};
   let cancelled=false;
   const keywords=[];
+  const index = {asOf:new Date(Date.now()-3600000).toISOString(),rows:[
+    ['2099_Test_1001_1','Works',sample.closing_at,'Building repairs at school','Example','Test',20000,0]
+  ]};
+  await p.route('https://raw.githubusercontent.com/**', route=>route.abort());
+  await p.route('**/tender-index/tn.json', route=>route.fulfill({json:index}));
   await p.route('https://api.reclaim.city/**', async route=>{
     const url=new URL(route.request().url());
     if (url.pathname.endsWith(sample.tender_id)) return route.fulfill({json:{...sample,
@@ -45,6 +50,7 @@ try {
   await p.fill('#site','Madurai');
   await p.fill('#ceiling','2');
   await p.click('#works-form button');
+  await p.click('#update-search button');
   await first.locator('summary').click();
   await first.getByLabel('Contractor registration and class').selectOption('q');
   await p.waitForFunction(()=>!document.querySelector('#result-status').textContent.includes('Checking'));
@@ -77,12 +83,14 @@ try {
   await p.click('#works-mode');
   await p.selectOption('#kind','wall');
   await p.click('#works-form button');
+  await p.click('#update-search button');
   await p.waitForFunction(()=>document.querySelector('#result-status').textContent.includes('unavailable'));
   assert.ok(await p.locator('#search-help a').isVisible());
   cancelled=true;
   await p.selectOption('#kind','road');
   await p.fill('#site','Madurai');
   await p.click('#works-form button');
+  await p.click('#update-search button');
   await first.locator('summary').click();
   await first.getByText('This notice is no longer open',{exact:false}).waitFor();
   assert.equal(await first.locator('[data-shortlist-notice]').count(),0);

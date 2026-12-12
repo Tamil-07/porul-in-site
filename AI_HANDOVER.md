@@ -1,5 +1,9 @@
 # Porul.in AI Handover and Operations Log
 
+## 2026-12-12 — TN search performance and release warning
+
+[Live search, measurements, daily refresh and incident report](research/tender-finder/construction/SPEED.md). Local filtering uses a dated public index with a static backup. Three production trials met the three-second target. The optional keyword check can still be slow. Cloudflare auto-deploys the older website on main, even for workflow-only pushes. The previous version was restored before the scoped release. Avoid further main pushes until the website sources and production build are reconciled. Engineering is paused for the contractor roadmap discussion.
+
 ## 2026-12-12 — Production contractor finder and live audit
 
 The [public tender finder](https://porul.in/gem/) is deployed to the existing production Worker. The [release record](research/tender-finder/construction/RELEASE.md) contains verification and rollback versions. The [terminal OpenCode audit](research/tender-finder/construction/AUDIT.md) covers three simulated caller journeys and the changes verified on the public page. This supersedes local-only notes below. Maintain the broader November site when preparing future releases.
