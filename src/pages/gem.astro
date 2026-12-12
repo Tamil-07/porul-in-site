@@ -10,9 +10,8 @@ const tnPortal = "https://tntenders.gov.in/";
   <div class="finder wrap">
     <header class="finder-intro">
       <div>
-        <a class="finder-back" href="/gem-services/">GeM support</a>
         <h1>Find a tender you can take on.</h1>
-        <p id="finder-purpose">Find civil works in Tamil Nadu. Check project costs, deposits and contractor requirements before you quote.</p>
+        <p id="finder-purpose">Compare Tamil Nadu civil works by site and value.</p>
         <svg class="site-elevation" viewBox="0 0 460 104" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
           <path d="M1 92h454M12 96h213m12 0h180M57 92V44h187v48M51 44v-5h198v5zM79 39V26h49v13M84 26v-3h40v3M57 65h187M51 65v4h198v-4M141 92V49h21v43m-11 0V49m-14 43v-4h29v4"/>
           {Array.from({length:6},(_,i)=> <path transform={'translate('+(68+i*23+(i>2?39:0))+' 50)'} d="M0 0h13v10H0zM6 0v10M0 24h13v10H0zM6 24v10" />)}
@@ -38,7 +37,7 @@ const tnPortal = "https://tntenders.gov.in/";
             <div><label for="site">Town or district</label>
               <input id="site" name="place" maxlength="80" placeholder="Any location" />
             </div>
-            <div><label for="ceiling">Max. value (₹ lakh)</label>
+            <div><label for="ceiling">Limit (₹ lakh)</label>
               <input id="ceiling" name="ceiling" aria-label="Maximum project value in lakh rupees" type="number" min="0.01" max="10000000" step="0.01" placeholder="Any amount" />
             </div>
           </div>
@@ -91,6 +90,7 @@ const tnPortal = "https://tntenders.gov.in/";
           <p>Use a product name or a notice ID. Check the latest closing time and any changes there.</p>
           <div id="portal-terms" hidden><p>Copy a keyword to try on either portal.</p><div id="keyword-buttons"></div><p class="fine" id="keyword-status" role="status"></p></div>
           <a href={gemPortal}>GeM bid search</a>
+          <a href="/gem-services/">GeM support</a>
           <a href={tnPortal}>Tamil Nadu eProcurement</a>
         </section>
         <section>

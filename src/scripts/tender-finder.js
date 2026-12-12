@@ -239,7 +239,9 @@ async function search(event) {
   if (construction) offerSearchHelp();
   const request = new AbortController();
   activeRequest = request;
-  status.textContent = 'Checking the Tamil Nadu index…';
+  status.textContent = construction
+    ? 'Checking the Tamil Nadu index… You can review projects as they appear.'
+    : 'Checking the Tamil Nadu index…';
   const timeout = setTimeout(() => request.abort(), construction ? 22000 : 12000);
   try {
     const records = new Map(selection.map(notice => [notice.id, notice]));
@@ -263,13 +265,13 @@ async function search(event) {
     if (construction) refreshProjects(matches);
     else replaceRows(matches);
     let message = matches.length === 1 ? '1 possible match.' : matches.length + ' possible matches.';
-    if (!matches.length) message = 'No matches in the notices checked. Try a broader product name or clear the location.';
+    if (!matches.length) message = 'No matches in the notices checked. Coverage is partial. Try a broader term or use the official portal links.';
     if (failures === lookups.length) {
       message = matches.length ? message + ' The TN index is unavailable. Showing selected notices only.' : 'The TN index is unavailable and no selected notices match. Try again or use the official portals.';
     } else if (failures) message += ' Some TN keyword searches were unavailable.';
     if (construction) {
       if (failures!==lookups.length && !matches.length) {
-        message = 'No projects matched in the notices checked. Try a nearby town or a broader type of work.';
+        message = 'No projects matched in the notices checked. Coverage is partial. Try a nearby town or another type of work.';
         if (failures) message += ' Some searches were unavailable.';
       }
       if (over) message += ' Excluded '+over+' above your limit.';

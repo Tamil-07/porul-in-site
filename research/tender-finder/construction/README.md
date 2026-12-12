@@ -1,6 +1,6 @@
 # Construction pilot for /gem/
 
-12 December 2026 · Local pilot for the next two or three inbound construction callers. The AI product advisor, product reviewer and portal researcher simulated contractors and a material dealer. No customer has been interviewed or qualified by these tests.
+12 December 2026 · [Live pilot](https://porul.in/gem/) for the next two or three inbound construction callers. See the [post-deployment audit](AUDIT.md) and [release record](RELEASE.md). The AI product advisor, product reviewer and portal researcher simulated contractors and a material dealer. No customer has been interviewed or qualified by these tests.
 
 ## Use it on a call
 
@@ -28,7 +28,7 @@ Both PWD notices call for turnover evidence for three years, work in hand and st
 
 - **Live** · Roads and paving, Thanjavur, ₹30 lakh returned the reviewed hospital project during a partial index timeout. The page reported partial coverage. Drains and culverts, Nagercoil, no cap, returned eight possible matches beyond the curated set. Opening [2026_MAWS_730257_1](https://tenders.reclaimchennai.city/tender/2026_MAWS_730257_1) fetched ₹45,000, ₹450 EMD and V class. Duration was unknown. These counts are observations, not forecasts.
 - **Simulated** · The material dealer avoids a laying contract and block manufacturing machine. A Madurai contractor sees a paving job. Test data also covers late responses, expired records, buyer versus site, unknown price, a cancelled tender, index failure, shortlist, enquiry handoff and switching back to GeM.
-- **Local results** · Main workspace build, 44 tests, 102 endpoint checks. Isolated GitHub pilot build, 39 tests, 96 endpoint checks. The isolated branch excludes unrelated local site work. Both browser checks passed at 320, 390, 768, 1024 and 1440 CSS pixels. No live deployment.
+- **Local results** · Main workspace build, 44 tests, 102 endpoint checks. Isolated GitHub pilot build, 39 tests, 96 endpoint checks. The isolated branch excludes unrelated local site work. Both browser checks passed at 320, 390, 768, 1024 and 1440 CSS pixels. These were the pre-release results. See the release record for the subsequent deployment.
 
 ## Search and review implementation
 

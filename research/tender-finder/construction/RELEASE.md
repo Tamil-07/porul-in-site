@@ -1,5 +1,23 @@
 # Contractor pilot release
 
+[Live page](https://porul.in/gem/) · [OpenCode audit and retest](AUDIT.md)
+
+## Published on 12 December 2026
+
+The existing porul-in-site Worker was updated without changing domains, access rules, or WAF policy. The release retained the previous production stories, feed and homepage.
+
+| Version | Purpose |
+| --- | --- |
+| d3527f50-7cc0-42be-8cf1-e7a48cf6c837 | November version available for rollback before the pilot |
+| 463d915c-739c-4b16-8c52-aec873524337 | First publication, 10:27 IST |
+| 25bc2649-de12-4603-8208-169cc0a61683 | Audit improvements, 10:35 IST, verified at 100% traffic |
+
+The bare /gem path redirects to /gem/ with HTTP 307. The canonical page, Markdown, service page, enquiry page and sitemap returned 200. The live finder HTML matched the release build. All 25 earlier pages matched the intended production build after normalising the Cloudflare analytics injection. The follow-up upload changed only the finder HTML, Markdown, CSS and JavaScript.
+
+The final scoped build passed 45 tests and 99 local endpoint checks. The GitHub pilot branch passed 40 tests and the five-width browser check. Each public endpoint suite passed 87 requests before the existing Cloudflare rule returned 403 for ClaudeBot on the homepage at check 88. Five ordinary content negotiation and HEAD checks passed separately on the initial release. No attempt was made to bypass bot controls. The public contractor journeys passed again after the changes.
+
+Production is built from the isolated canonical package. The GitHub pilot branch scopes the tender changes to the older base and should not replace the broader production site.
+
 ## Preflight · 12 December 2026
 
 The production target is the existing Cloudflare Worker serving porul.in. The public /gem/ route returned 404 at preflight. The user requested deployment first, followed by a terminal OpenCode audit from a contractor’s perspective. No production release or audit is recorded by the preflight checks.

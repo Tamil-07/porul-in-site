@@ -1,4 +1,4 @@
-import { inr } from '../lib/construction.mjs';
+import { displayClass, inr } from '../lib/construction.mjs';
 import { fetchWorkDetails } from '../lib/tn-tender-index.mjs';
 
 function facts(record) {
@@ -45,8 +45,8 @@ export function addWorkDetails(card, notice, checklist, onInactive) {
         onInactive();
         return;
       }
-      initial.replaceWith(facts(fresh));
-      state.textContent = 'Checked against the TN index. Confirm the documents and any corrections before quoting.';
+      initial.replaceWith(facts({...fresh,registration:displayClass(fresh.registration,notice.registration)}));
+      state.textContent = 'Tender details from the TN index. Verify the latest terms on TN Tenders.';
       checklist.removeEventListener('toggle',check);
     } catch {
       state.textContent = 'Could not refresh these details. Open the notice to verify them or reopen the fit check to retry.';

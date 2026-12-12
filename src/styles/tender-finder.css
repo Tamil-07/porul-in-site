@@ -3,8 +3,7 @@
 .finder-intro { border-bottom: var(--border-width-active) solid var(--text-primary); align-items: center; }
 .finder-intro h1 { max-width: var(--home-copy-measure); text-wrap: balance; font-size: var(--type-title); line-height: var(--home-leading); letter-spacing: var(--home-tracking); margin-bottom: var(--space-4); }
 .finder-intro p { max-width: var(--home-copy-measure); margin: 0; }
-.finder-back { display: inline-flex; align-items: center; min-height: var(--control-height); font-size: var(--type-control); }
-.finder-panel { min-width: 0; padding: var(--panel-padding); background: var(--surface-1); border: var(--border-width) solid var(--border-strong); border-top: var(--border-width-active) solid var(--accent); border-radius: var(--radius-control); }
+.finder-panel { min-width: 0; padding: var(--space-4); background: var(--surface-1); border: var(--border-width) solid var(--border-strong); border-top: var(--border-width-active) solid var(--accent); border-radius: var(--radius-control); }
 .finder-panel label { font-weight: var(--weight-semibold); }
 .finder-panel small { font-size: var(--type-meta); font-weight: var(--weight-regular); color: var(--text-secondary); }
 .finder-panel input, .finder-panel select { min-width: 0; width: 100%; min-height: var(--control-height); padding: var(--control-padding-y) var(--control-padding-x); border: var(--border-width) solid var(--control-border); border-radius: var(--radius-control); background-color: var(--control-surface); font-size: var(--type-control); }
@@ -76,6 +75,6 @@
 .finder-card .notice-links a:last-child { margin-left: var(--space-1); }
 .finder-panel #works-form .finder-fields { grid-template-columns: repeat(auto-fit,minmax(min(100%,8rem),1fr)); }
 #works-form input { min-width: 0; }
-.finder-panel .finder-fields > div { min-width: 0; }
+.finder-panel .finder-fields > div { min-width: 0; grid-template-rows: 1fr auto; }
 .finder-panel .finder-fields label { align-self: end; }
 #search-help a { display: inline-flex; min-height: var(--control-height); align-items: center; }

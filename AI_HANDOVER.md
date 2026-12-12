@@ -1,5 +1,9 @@
 # Porul.in AI Handover and Operations Log
 
+## 2026-12-12 — Production contractor finder and live audit
+
+The [public tender finder](https://porul.in/gem/) is deployed to the existing production Worker. The [release record](research/tender-finder/construction/RELEASE.md) contains verification and rollback versions. The [terminal OpenCode audit](research/tender-finder/construction/AUDIT.md) covers three simulated caller journeys and the changes verified on the public page. This supersedes local-only notes below. Maintain the broader November site when preparing future releases.
+
 ## 2026-12-12 — Construction caller MVP
 
 The local /gem/ preview opens with a TN civil works search and a five-question contractor check. The goods and services view keeps GeM selection and TN search. See the [construction pilot](research/tender-finder/construction/README.md) for the call guide, indexed sources, live and simulated checks, limits and reproduction steps. No deployment or access changes.

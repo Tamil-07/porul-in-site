@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { constructionResults, inr } from '../src/lib/construction.mjs';
+import { constructionResults, displayClass, inr } from '../src/lib/construction.mjs';
 import { tenderNotices } from '../src/data/tender-notices.mjs';
 import { searchTenders } from '../src/lib/tender-discovery.mjs';
 import { tenderEnquiryText } from '../src/lib/tender-enquiry.mjs';
@@ -80,4 +80,12 @@ test('detail fetch validates ID and activity, preserves unknowns and Indian EMD 
   assert.deepEqual(await fetchWorkDetails(fixture),{inactive:true});
   mock.mock.mockImplementation(async()=>Response.json({...data,tender_id:'2099_PWD_101_1'}));
   await assert.rejects(fetchWorkDetails(fixture),/mismatch/);
+});
+
+test('registration refresh retains only matching reviewed wording',()=>{
+  assert.equal(displayClass('V and Above','PWD Class V or above'),'PWD Class V or above');
+  assert.equal(displayClass('V and Above','Class V or above'),'Class V or above');
+  assert.equal(displayClass('IV and Above','PWD Class V or above'),'Class IV or above');
+  assert.equal(displayClass('', 'PWD Class V or above'),'');
+  assert.equal(displayClass('V class'),'V class');
 });

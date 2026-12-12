@@ -34,7 +34,10 @@ try {
   for (const width of [320,390,768,1024,1440]) {
     await p.setViewportSize({width,height:850});
     await p.locator('#works-form').waitFor();
+    await p.evaluate(()=>document.fonts.ready);
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'initial overflow '+width);
+    const button=await p.locator('#works-form button').boundingBox();
+    assert.ok(button.y+button.height<=850,'search below initial viewport '+width);
     if(process.env.PREVIEW_DIR && [390,1440].includes(width))
       await p.screenshot({path:process.env.PREVIEW_DIR+'/contractor-'+width+'.png'});
   }
@@ -51,6 +54,7 @@ try {
   assert.match(await first.locator('.work-facts').innerText(),/₹2,000/);
   const next=first.locator('.work-next');
   assert.match(await next.innerText(),/Clarify/);
+  assert.match(await first.innerText(),/your own assessment/);
   await first.getByLabel('Earnest money deposit').selectOption('n');
   assert.match(await next.innerText(),/Pause/);
   for(const choice of await first.locator('select').all()) await choice.selectOption('y');
@@ -61,6 +65,7 @@ try {
   assert.match(await p.evaluate(()=>navigator.clipboard.readText()),/Which department and class/);
   const review=await first.getByRole('link',{name:'Ask Porul to review'}).getAttribute('href');
   await p.goto(origin+review);
+  assert.equal(await p.inputValue('#service'),'tn-tender');
   assert.match(await p.inputValue('#details'),/Which department and class/);
   await p.goto(origin+'/gem/');
   await p.click('#supply-switch');

@@ -46,6 +46,12 @@ export function fitChecklist(notice, onChange) {
     row.append(label, hint);
     fields.append(row);
   });
-  if (works) fields.append(outcome);
+  if (works) {
+    const explanation = document.createElement('p');
+    explanation.className = 'fine';
+    explanation.textContent = 'This is your own assessment. Check the latest buyer documents before answering. Only the buyer can confirm eligibility.';
+    fields.prepend(explanation);
+    fields.append(outcome);
+  }
   return details;
 }

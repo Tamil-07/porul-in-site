@@ -18,6 +18,14 @@ export const trades = [
 
 export const inr = value => Number.isFinite(value) && value>0 ? '₹'+value.toLocaleString('en-IN') : 'Check notice';
 
+// Preserve department wording only when the refreshed class still agrees.
+export function displayClass(indexed, reviewed) {
+  const match = /^([IVX]+) and above$/i.exec(indexed || '');
+  if (!match) return indexed || '';
+  const label = 'Class '+match[1].toUpperCase()+' or above';
+  return reviewed==='PWD '+label ? reviewed : label;
+}
+
 function relevant(notice, trade) {
   if (notice.portal!=='TN Tenders' || notice.scope!=='works') return false;
   if (notice.trade) return trade.id==='all' || notice.trade===trade.id;
