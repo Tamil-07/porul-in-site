@@ -186,3 +186,11 @@ export function initShortlist() {
     if (!document.hidden) refreshExpired();
   });
 }
+
+export function forgetChangedNotice(notice) {
+  const key = keyOf(notice);
+  if (saved.delete(key)) {
+    render();
+    feedback.textContent = notice.id + ' removed because its status or terms changed.';
+  }
+}

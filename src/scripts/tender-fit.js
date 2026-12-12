@@ -1,4 +1,4 @@
-import { fitChecks, fitChoices, fitCodes, setFitChoice } from '../lib/tender-fit.mjs';
+import { worksChecks, nextStep, fitChecks, fitChoices, fitCodes, setFitChoice } from '../lib/tender-fit.mjs';
 
 let hintNumber = 0;
 
@@ -6,20 +6,26 @@ export function fitChecklist(notice, onChange) {
   const details = document.createElement('details');
   details.className = 'tender-fit';
   const summary = document.createElement('summary');
-  summary.textContent = 'Check this bid';
+  const works = notice.scope==='works';
+  summary.textContent = works ? 'Check my fit for this project' : 'Check this bid';
   const fields = document.createElement('div');
   fields.className = 'tender-fit-fields';
   details.append(summary, fields);
 
   const initial = fitCodes(notice);
-  fitChecks.forEach((check, index) => {
+  const outcome = document.createElement('p');
+  outcome.setAttribute('role','status');
+  outcome.className = 'work-next';
+  outcome.textContent = nextStep(initial);
+  const checks = works ? worksChecks : fitChecks;
+  checks.forEach((check, index) => {
     const row = document.createElement('div');
     const label = document.createElement('label');
     const title = document.createElement('span');
     title.textContent = check.label;
     const select = document.createElement('select');
     for (const [value, text] of Object.entries(fitChoices)) select.add(new Option(text, value));
-    select.value = initial[index] || '0';
+    select.value = initial[index+Number(works)] || '0';
     label.append(title, select);
     const hint = document.createElement('p');
     hint.className = 'fine';
@@ -33,10 +39,13 @@ export function fitChecklist(notice, onChange) {
     updateHint();
     select.addEventListener('change', () => {
       updateHint();
-      onChange(setFitChoice(notice, index, select.value));
+      const codes = setFitChoice(notice, index, select.value);
+      if (works) outcome.textContent = nextStep(codes);
+      onChange(codes);
     });
     row.append(label, hint);
     fields.append(row);
   });
+  if (works) fields.append(outcome);
   return details;
 }

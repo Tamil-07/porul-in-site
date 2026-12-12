@@ -13,6 +13,7 @@ const vocabulary = [
   ['computer', 'computers', 'pc', 'pcs', 'கணினி'],
   ['photocopier', 'photocopiers', 'photo copier', 'photocopy machine'],
   ['sheet metal', 'sheetmetal'],
+  ['paver', 'paving block', 'paver block', 'paver blocks'],
 ];
 
 const filler = new Set(('i we am are our my a an the of for to as is in from do does run have can business company enterprise enterprises msme '
@@ -177,6 +178,8 @@ export function searchTenders(records, {query = '', scope = '', place = ''} = {}
     const matchedTerms = [];
     let score = 0;
     for (const {term} of phrases) {
+      if (requiredScope==='supply' && term==='paver' &&
+          /\b(?:machines?|machinery|laying|installation|fixing|construction)\b/i.test(notice.title)) continue;
       const evidence = evidenceScore(term, fields);
       if (evidence) { matchedTerms.push(term); score += evidence; }
     }
@@ -184,4 +187,9 @@ export function searchTenders(records, {query = '', scope = '', place = ''} = {}
   }
   ranked.sort((a, b) => b.score - a.score || a.closes - b.closes || String(a.notice.id).localeCompare(String(b.notice.id)));
   return {matches: ranked.map(({notice, matchedTerms}) => ({notice, matchedTerms})), searchTerms};
+}
+
+export function matchesPlace(listed, requested) {
+  const name = placeName(requested);
+  return Boolean(name && containsPhrase(placeName(listed), name));
 }

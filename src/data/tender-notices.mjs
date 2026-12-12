@@ -82,6 +82,12 @@ export const tenderNotices = [
   },
   {
     id: "2026_TNHB_730496_1",
+    trade: "repair", value: 93400, deposit: 940, days: 30, registration: "Class V or above",
+    amendments: 1,
+    buyerCheck: {
+      text: "Check that your registration meets Class V or above. The technical amendment removes the site visit requirement. No EMD exemption is listed.",
+      source: "https://tenders.reclaimchennai.city/doc/6990785"
+    },
     portal: "TN Tenders",
     title: "Annual building maintenance for 306 government rental flats",
     buyer: "Tamil Nadu Housing Board, Trichy Housing Unit",
@@ -91,6 +97,38 @@ export const tenderNotices = [
     source: "https://tenders.reclaimchennai.city/tender/2026_TNHB_730496_1",
     terms: ["civil works", "building maintenance", "building repair", "flat maintenance"],
     scope: "works"
+  },
+  {
+    id: "2026_PWD_736497_1",
+    portal: "TN Tenders",
+    title: "Pavement and approach roads at Peravurani Government Hospital",
+    buyer: "PWD Buildings, Thanjavur division",
+    place: "Peravurani, Thanjavur, Tamil Nadu",
+    deadline: "2026-12-28T11:00:00+05:30",
+    checked: "2026-12-12",
+    source: "https://tenders.reclaimchennai.city/tender/2026_PWD_736497_1",
+    terms: ["pavement", "approach road", "civil works", "paving"],
+    scope: "works", trade: "road", value: 2945000, deposit: 25000, registration: "PWD Class V or above",
+    buyerCheck: {
+      text: "Confirm your PWD class, three years of turnover records, current work and technical staff. Check the completion period in the tender documents. No EMD exemption is listed.",
+      source: "https://tenders.reclaimchennai.city/doc/7775294"
+    }
+  },
+  {
+    id: "2026_PWD_736519_1",
+    portal: "TN Tenders",
+    title: "Build two classrooms at Athivetti Government High School",
+    buyer: "PWD Buildings, Thanjavur division",
+    place: "Athivetti, Thanjavur, Tamil Nadu",
+    deadline: "2026-12-28T11:00:00+05:30",
+    checked: "2026-12-12",
+    source: "https://tenders.reclaimchennai.city/tender/2026_PWD_736519_1",
+    terms: ["civil works", "building construction", "classroom", "school construction"],
+    scope: "works", trade: "build", value: 4668000, deposit: 33500, days: 150, registration: "PWD Class V or above",
+    buyerCheck: {
+      text: "Confirm your PWD class and prepare three years of turnover records, current work and technical staff details. No EMD exemption is listed.",
+      source: "https://tenders.reclaimchennai.city/doc/7775141"
+    }
   },
   {
     id: "2026_CoC_735433_1",

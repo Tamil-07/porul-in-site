@@ -1,5 +1,9 @@
 # Porul.in AI Handover and Operations Log
 
+## 2026-12-12 — Construction caller MVP
+
+The local /gem/ preview opens with a TN civil works search and a five-question contractor check. The goods and services view keeps GeM selection and TN search. See the [construction pilot](research/tender-finder/construction/README.md) for the call guide, indexed sources, live and simulated checks, limits and reproduction steps. No deployment or access changes.
+
 ## 2026-12-12 — Five new GeM business profiles
 
 [Five simulated inbound calls](research/tender-finder/five-businesses/README.md) yielded five manually reviewed leads beyond the nine. Ten first-page searches missed all five. The [runbook](research/tender-finder/five-businesses/RUNBOOK.md) covers public search experiments, direct checks, a local review queue, three queue tests and the access boundary for future contributors. No change to production coverage, access or deployment.

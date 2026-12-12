@@ -30,6 +30,7 @@ function normalize(row, category, now, checked) {
     source: 'https://tenders.reclaimchennai.city/tender/' + row.tender_id,
     checked, index: true,
     amendments: row.corrigendum_count,
+    ...(Number.isFinite(row.value_inr) && row.value_inr > 0 ? {value:row.value_inr} : {}),
   };
 }
 
@@ -57,4 +58,24 @@ export async function fetchTnNotices(term, scope, signal) {
     if (notice) notices.set(notice.id, notice);
   }
   return [...notices.values()];
+}
+
+// Request buyer fields only when a contractor opens a check.
+export async function fetchWorkDetails(notice, signal) {
+  if (notice.portal!=='TN Tenders' || !noticeId.test(notice.id)) throw Error('Invalid notice');
+  const response = await fetch(endpoint+'/'+notice.id, {signal,credentials:'omit',referrerPolicy:'no-referrer'});
+  if (!response.ok) throw Error('Index unavailable');
+  const row = await response.json();
+  if (row?.tender_id!==notice.id || row.portal!=='tntenders') throw Error('ID mismatch');
+  if (row.cancelled_at || row.awarded_at || row.awarded_to || ['cancelled','awarded','closed'].includes(row.status)) return {inactive:true};
+  const current = normalize(row,'Works',0,notice.checked);
+  if (!current) throw Error('Missing fields');
+  if (Date.parse(current.deadline)<=Date.now()) return {inactive:true};
+  const fields = row.portal_fields || {};
+  const raw = String(row.emd_raw ?? '').trim();
+  const deposit = /^(?:\d+|\d{1,3}(?:,\d{2})*,\d{3})(?:\.\d{1,2})?$/.test(raw) ? Number(raw.replaceAll(',','')) : null;
+  const days = Number(fields['Period Of Work(Days)']);
+  const registration = fields['Tenderer Class'];
+  return {...current, deposit, days:Number.isInteger(days) && days>0 ? days : null,
+    registration: typeof registration==='string' && !/^(?:na|n\/a|nil|-)$/i.test(registration.trim()) ? registration.trim().slice(0,100) : ''};
 }

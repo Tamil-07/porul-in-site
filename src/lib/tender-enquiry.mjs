@@ -31,7 +31,8 @@ export function tenderEnquiryText(params) {
   const record = tenderNotices.find(candidate => candidate.id === notice);
   if (record) lines.push("Source: " + record.source);
   else if (service === "tn-tender") lines.push("Indexed notice: https://tenders.reclaimchennai.city/tender/" + notice);
-  lines.push(...fitNotes(params.get("fit")));
+  const answers = params.get("fit");
+  if (!answers?.startsWith('w') || service==='tn-tender') lines.push(...fitNotes(answers));
   return lines.join("\n");
 }
 

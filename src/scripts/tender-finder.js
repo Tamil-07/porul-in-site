@@ -1,11 +1,16 @@
 import { fitChecklist } from './tender-fit.js';
 import { fitCodes } from '../lib/tender-fit.mjs';
-import { initShortlist, shortlistButton, invalidateShortlistCopy } from './tender-shortlist.js';
+import { addWorkDetails } from './work-details.js';
+import { trades, constructionResults } from '../lib/construction.mjs';
+import { forgetChangedNotice, initShortlist, shortlistButton, invalidateShortlistCopy } from './tender-shortlist.js';
 import { tenderNotices } from '../data/tender-notices.mjs';
 import { indexSearchTerms, searchTenders } from '../lib/tender-discovery.mjs';
 import { fetchTnNotices } from '../lib/tn-tender-index.mjs';
 
 const form = document.querySelector('#finder-form');
+const worksForm = document.querySelector('#works-form');
+const worksMode = document.querySelector('#works-mode');
+const tradeMode = document.querySelector('#trade-mode');
 const trade = form.elements.query;
 const results = document.querySelector('#results');
 const heading = document.querySelector('#result-title');
@@ -14,6 +19,7 @@ const list = document.querySelector('#notice-list');
 const searchHelp = document.querySelector('#search-help');
 const more = document.querySelector('#more-notices');
 const portalTerms = document.querySelector('#portal-terms');
+const changedIds = new Set();
 const scopes = {supply: 'Goods', service: 'Services', works: 'Works', mixed: 'Combined scope'};
 const dateTime = new Intl.DateTimeFormat('en-IN', {
   timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit'
@@ -34,6 +40,7 @@ function link(text, href) {
 
 function noticeCard({notice, matchedTerms}) {
   const card = element('article', '', 'finder-card');
+  card.dataset.notice = notice.id;
   const id = element('p', '', 'notice-id');
   id.append(element('b', notice.portal), ' · ' + scopes[notice.scope] + ' · ' + notice.id);
   const title = element('h3', notice.title);
@@ -43,7 +50,10 @@ function noticeCard({notice, matchedTerms}) {
   const time = element('time', dateTime.format(new Date(notice.deadline)) + ' IST');
   time.dateTime = notice.deadline;
   closes.append(element('strong', 'Closes '), time);
-  card.append(id, title, buyer, place, closes);
+  card.append(id, title, buyer);
+  // Some indexed location fields repeat the first 50 characters of the title.
+  if (!notice.index || !notice.place || !notice.title.startsWith(notice.place)) card.append(place);
+  card.append(closes);
   if (matchedTerms.length) card.append(element('p', 'Matched on ' + matchedTerms.join(', '), 'notice-evidence'));
   const checked = dateOnly.format(new Date(notice.checked + 'T12:00:00+05:30'));
   const mirror = new URL(notice.source).hostname === 'tenders.reclaimchennai.city';
@@ -55,8 +65,8 @@ function noticeCard({notice, matchedTerms}) {
   const enquiry = new URLSearchParams({service, notice: notice.id, closes: notice.deadline});
   if (notice.buyerCheck) {
     const clause = element('p', '', 'buyer-check');
-    clause.append(element('strong', 'From the bid document '), notice.buyerCheck.text + ' ');
-    const citation = link('Read the clause', notice.buyerCheck.source);
+    clause.append(element('strong', notice.trade ? 'Check before quoting' : 'From the bid document '), notice.buyerCheck.text + ' ');
+    const citation = link(notice.trade ? 'Read buyer document' : 'Read the clause', notice.buyerCheck.source);
     citation.target = '_blank';
     citation.rel = 'noopener noreferrer';
     clause.append(citation);
@@ -86,7 +96,18 @@ function noticeCard({notice, matchedTerms}) {
     setReviewLink(codes);
     invalidateShortlistCopy();
   });
-  actions.append(shortlistButton(notice), review);
+  const save = shortlistButton(notice);
+  actions.append(save, review);
+  if (notice.scope==='works') addWorkDetails(card,notice,checklist,()=>{
+    changedIds.add(notice.id);
+    forgetChangedNotice(notice);
+    save.remove();
+    review.remove();
+    checklist.remove();
+    card.querySelector('.buyer-check')?.remove();
+    card.querySelector('.work-facts')?.remove();
+    closes.remove();
+  });
   card.append(checklist, actions);
   return card;
 }
@@ -97,10 +118,30 @@ let shown = 0;
 function showPage() {
   const page = rows.slice(shown, shown + 6);
   for (const row of page) {
-    if (Date.parse(row.notice.deadline) > Date.now()) list.append(noticeCard(row));
+    if (!changedIds.has(row.notice.id) && Date.parse(row.notice.deadline) > Date.now()) list.append(noticeCard(row));
   }
   shown += page.length;
   more.hidden = shown >= rows.length;
+}
+// Keep the actual controls mounted while delayed index results arrive.
+function refreshProjects(next) {
+  const previous = new Map(rows.map(r=>[r.notice.id,r.notice]));
+  const limit = Math.max(6,shown);
+  rows=next;
+  const visible = rows.slice(0,limit);
+  const byId = new Map(visible.map(r=>[r.notice.id,r.notice]));
+  for (const card of [...list.children]) {
+    const id=card.dataset.notice;
+    if (!byId.has(id) || byId.get(id)!==previous.get(id)) card.remove();
+  }
+  visible.forEach((row,index)=>{
+    const current=list.children[index];
+    if (current?.dataset.notice===row.notice.id) return;
+    const existing = [...list.children].find(card=>card.dataset.notice===row.notice.id);
+    list.insertBefore(existing || noticeCard(row),current || null);
+  });
+  shown=visible.length;
+  more.hidden=shown>=rows.length;
 }
 function replaceRows(next) {
   rows = next;
@@ -110,7 +151,14 @@ function replaceRows(next) {
 }
 
 function selectedNotices() {
-  const available = tenderNotices.filter(n => Date.parse(n.deadline) > Date.now());
+  if (!worksForm.hidden) {
+    const {matches} = constructionResults(tenderNotices.filter(n=>!changedIds.has(n.id)),{kind:'all'});
+    heading.textContent = matches.length ? 'Selected construction projects' : 'Search TN Tenders';
+    status.textContent = matches.length ? 'Reviewed examples from TN Tenders. Search above for more projects.' : 'Use the search above to check the Tamil Nadu index.';
+    replaceRows(matches.map(({notice})=>({notice,matchedTerms:[]})));
+    return;
+  }
+  const available = tenderNotices.filter(n => !changedIds.has(n.id) && Date.parse(n.deadline) > Date.now());
   heading.textContent = 'Selected notices';
   status.textContent = available.length ? 'A starting point from GeM and TN Tenders. Search above for your trade.' : 'Search by product or service to look up TN notices, or visit the official portals.';
   replaceRows(available.map(notice => ({notice, matchedTerms: []})));
@@ -120,7 +168,7 @@ function cancelSearch() {
   activeRequest?.abort();
   activeRequest = undefined;
 }
-form.addEventListener('input', () => {
+for (const target of [form,worksForm]) target.addEventListener('input', () => {
   trade.setCustomValidity('');
   cancelSearch();
   results.hidden = true;
@@ -130,21 +178,26 @@ form.addEventListener('input', () => {
 async function search(event) {
   event.preventDefault();
   cancelSearch();
-  const filters = Object.fromEntries(new FormData(form));
+  const construction = event.currentTarget===worksForm;
+  const filters = Object.fromEntries(new FormData(event.currentTarget));
+  const category = construction && trades.find(t=>t.id===filters.kind);
+  if (construction) Object.assign(filters,{portal:'TN Tenders',scope:'works',query:category.label});
   if (!filters.query.trim()) {
     trade.setCustomValidity('Enter a product or service.');
     trade.reportValidity();
     return;
   }
-  const selection = tenderNotices.filter(n => filters.portal === 'all' || n.portal === filters.portal);
-  const local = searchTenders(selection, filters);
-  const keywords = indexSearchTerms(filters.query);
+  const selection = tenderNotices.filter(n => !changedIds.has(n.id) && (filters.portal === 'all' || n.portal === filters.portal));
+  const filter = records=>construction ? constructionResults(records,filters) : searchTenders(records,filters);
+  const local = filter(selection);
+  const keywords = construction ? category.terms : indexSearchTerms(filters.query);
   results.hidden = false;
   searchHelp.hidden = true;
   heading.textContent = 'Results for “' + filters.query.trim() + '”';
+  if (construction) heading.textContent = category.label+(filters.place.trim()?' in '+filters.place.trim():'');
   heading.focus();
   replaceRows(local.matches);
-  const suggestions = [...new Set([...keywords, ...local.searchTerms])].slice(0, 4);
+  const suggestions = [...new Set([...keywords, ...(local.searchTerms || [])])].slice(0, 4);
   portalTerms.hidden = !suggestions.length;
   const buttons = document.querySelector('#keyword-buttons');
   const copied = document.querySelector('#keyword-status');
@@ -183,28 +236,48 @@ async function search(event) {
     if (!count) offerSearchHelp();
     return;
   }
+  if (construction) offerSearchHelp();
   const request = new AbortController();
   activeRequest = request;
   status.textContent = 'Checking the Tamil Nadu index…';
-  const timeout = setTimeout(() => request.abort(), 12000);
+  const timeout = setTimeout(() => request.abort(), construction ? 22000 : 12000);
   try {
-    const lookups = await Promise.allSettled(keywords.map(term => fetchTnNotices(term, filters.scope, request.signal)));
-    if (activeRequest !== request) return;
     const records = new Map(selection.map(notice => [notice.id, notice]));
-    let failures = 0;
-    for (const lookup of lookups) {
-      if (lookup.status === 'rejected') failures++;
-      else for (const notice of lookup.value) records.set(notice.id, notice);
-    }
-    const {matches} = searchTenders([...records.values()], filters);
-    replaceRows(matches);
+    const filtered = () => filter([...records.values()].filter(n=>!changedIds.has(n.id)));
+    const lookups = await Promise.allSettled(keywords.map(async term => {
+      const notices = await fetchTnNotices(term, filters.scope, request.signal);
+      if (activeRequest !== request) return;
+      for (const notice of notices) {
+        const old = records.get(notice.id);
+        // Preserve a reviewed description or an already open check for the same revision.
+        const unchanged = (old?.trade || old?.index) &&
+          Date.parse(old.deadline)===Date.parse(notice.deadline) &&
+          (old.amendments || 0)===notice.amendments && old.value===notice.value;
+        if (!unchanged) records.set(notice.id, notice);
+      }
+      if (construction) refreshProjects(filtered().matches);
+    }));
+    if (activeRequest !== request) return;
+    const failures = lookups.filter(result=>result.status==='rejected').length;
+    const {matches, over, unknown} = filtered();
+    if (construction) refreshProjects(matches);
+    else replaceRows(matches);
     let message = matches.length === 1 ? '1 possible match.' : matches.length + ' possible matches.';
     if (!matches.length) message = 'No matches in the notices checked. Try a broader product name or clear the location.';
     if (failures === lookups.length) {
       message = matches.length ? message + ' The TN index is unavailable. Showing selected notices only.' : 'The TN index is unavailable and no selected notices match. Try again or use the official portals.';
     } else if (failures) message += ' Some TN keyword searches were unavailable.';
+    if (construction) {
+      if (failures!==lookups.length && !matches.length) {
+        message = 'No projects matched in the notices checked. Try a nearby town or a broader type of work.';
+        if (failures) message += ' Some searches were unavailable.';
+      }
+      if (over) message += ' Excluded '+over+' above your limit.';
+      if (unknown) message += ' '+unknown+' with no listed value shown last.';
+      if (filters.place.trim()) message += ' Some notices list only a town or neighbourhood.';
+    }
     status.textContent = message;
-    if (!matches.length) offerSearchHelp();
+    if (!construction && !matches.length) offerSearchHelp();
   } finally {
     clearTimeout(timeout);
     if (activeRequest === request) activeRequest = undefined;
@@ -212,7 +285,32 @@ async function search(event) {
 }
 more.addEventListener('click', showPage);
 form.addEventListener('submit', search);
-form.hidden = false;
-results.hidden = false;
+worksForm.addEventListener('submit',search);
+const purpose = document.querySelector('#finder-purpose');
+const constructionIntro = purpose.textContent;
+function setMode(works) {
+  cancelSearch();
+  worksForm.hidden = !works;
+  form.hidden = works;
+  worksMode.setAttribute('aria-pressed',String(works));
+  tradeMode.setAttribute('aria-pressed',String(!works));
+  purpose.textContent = works ? constructionIntro : 'Search selected GeM bids and TN Tenders by product, service or work location.';
+  document.querySelector('.site-elevation').hidden = !works;
+  document.querySelector('#goods-guide').hidden = works;
+  document.querySelector('#works-guide').hidden = !works;
+  searchHelp.hidden = portalTerms.hidden = true;
+  results.hidden = false;
+  selectedNotices();
+}
+worksMode.addEventListener('click',()=>{ if (worksForm.hidden) setMode(true); });
+tradeMode.addEventListener('click',()=>{ if (form.hidden) setMode(false); });
+document.querySelector('#supply-switch').addEventListener('click',()=>{
+  setMode(false);
+  results.hidden=true;
+  form.querySelector('details').open=true;
+  form.elements.scope.value='supply';
+  trade.focus();
+});
+document.querySelector('.finder-panel').hidden = false;
 initShortlist();
-selectedNotices();
+setMode(location.hash!=='#goods');
