@@ -4,7 +4,7 @@
    Layout modes set content width ONLY. Language adaptations are global roles.
    Brand accent is functional. Sponsorship uses neutral disclosure, never status.
    Source Sans / Source Serif / Noto are self-hosted, licensed in fonts/.
-   Existing Clash wordmark font is preserved for the logo only.
+   The logo is drawn as vector paths and needs no font.
 */
 @font-face {
   font-family: 'Noto Sans Tamil';
@@ -106,7 +106,6 @@
   src: url(/fonts/source-serif-4-600-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-@font-face { font-family: 'Clash Display'; src: url('/fonts/clash-display-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
 
 :root {
   --surface-0: #F8F6F3;
@@ -125,6 +124,10 @@
   --accent-hover: #713822;
   --accent-subtle: #F4E9E2;
 
+  /* Logo colours only; never text, borders or controls. */
+  --brand-line: #3F172D;
+  --brand-dot: #F5705A;
+
   --border: #E5E1DB;
   --border-strong: #D1CBC3;
   --success: #2F6B4F;
@@ -135,13 +138,11 @@
   /* Global content roles, never page themes. */
   --font-ui: 'Source Sans 3', 'Noto Sans Tamil', Arial, sans-serif;
   --font-reading: 'Source Serif 4', 'Noto Serif Tamil', Georgia, serif;
-  --font-brand: 'Clash Display', sans-serif;
   --font-tamil-ui: 'Noto Sans Tamil', 'Source Sans 3', sans-serif;
   --font-tamil-reading: 'Noto Serif Tamil', 'Source Serif 4', serif;
   --font-code: ui-monospace, SFMono-Regular, Consolas, monospace;
   --weight-regular: 400;
   --weight-semibold: 600;
-  --weight-brand: 700;
   --type-meta: .875rem;
   --type-control: 1rem;
   --type-body: 1.125rem;
@@ -150,7 +151,6 @@
   --type-feature: 2.5rem;
   --type-section: 1.5rem;
   --type-card: 1.5rem;
-  --type-wordmark: 1.4375rem;
   --leading-meta: 1.25rem;
   --leading-control: 1.5rem;
   --leading-body: 1.75rem;
@@ -251,6 +251,10 @@
   --footer-row-direction: column;
   --footer-row-align: flex-start;
   --footer-padding: var(--space-10);
+  /* The curl stays above 32px in both. Tamil letters hang lower, so its box is
+     taller; any larger and the header wraps on 320px phones. */
+  --logo-height: 2.25rem;
+  --logo-height-tamil: 2.75rem;
   --layer-header: 20;
   --layer-skip: 100;
   --skip-hidden-transform: translateY(-200%);

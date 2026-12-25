@@ -1,2 +1,5 @@
 # Retain the common sitemap address while Astro emits its sitemap index.
 /sitemap.xml /sitemap-index.xml 301
+# Files replaced by the new logo, 25 December 2026.
+/favicon.svg /icon.svg 301
+/og-default.png /link-preview-english.png 301

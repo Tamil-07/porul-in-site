@@ -22,7 +22,10 @@ const {
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="google-site-verification" content="BmMMISX3GBF_oIpi_0oj-Sie9tiVXp5aW2sUfyF7nkQ" />
     <meta name="msvalidate.01" content="D96F25606B19FB667BB41BA372699F53" />
@@ -39,15 +42,13 @@ const {
     />
     <link rel="preload" href="/fonts/source-sans-3-400-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/source-sans-3-600-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <!-- Clash is reserved for the wordmark; all font assets are self-hosted. -->
-    <link rel="preload" href="/fonts/clash-display-700.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Nav />
+    <Nav lang={lang} />
     <main id="main" data-layout={layout} tabindex="-1">
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
   </body>
 </html>

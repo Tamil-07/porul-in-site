@@ -1,5 +1,15 @@
 # Decisions
 
+## 2026-12-25 — New Porul logo
+
+**Founder direction:** The founder accepted the new logo and asked for it on porul.in. It replaces the Clash wordmark, the "P" favicon and the old link preview.
+
+**The logo:** ெ, the first stroke of பொருள், curling around a coral dot. In the Tamil logo the mark is the first letter of the word, so never place it beside a full பொருள். Keep the gap after the mark; joined to ப it reads as வ.
+
+**Implementation:** `src/components/Logo.astro` is the only logo source. The header shows the page language's logo and the footer shows the other, which keeps both languages on every page. Colours and sizes are tokens. The Clash font is no longer loaded. Everything else on the site keeps its current look; the wider design change is a separate decision.
+
+**Limit:** India's trademark register has not been searched. Do that before printing, signboards or registration.
+
 ## 2026-10-09 — Complete the refined Business desk locally
 
 **Founder direction:** Complete the approved design now and return to design refinement in the future. GeM remains the main lead priority, followed by website/software, business stories and government schemes.

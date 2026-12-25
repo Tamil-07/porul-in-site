@@ -1,5 +1,10 @@
 ---
 import { whatsappUrl } from '@/data/contact';
+import Logo from '@/components/Logo.astro';
+const { lang = 'en' } = Astro.props;
+// The header carries the page language's logo; the footer carries the other one,
+// so every page shows Porul in English and Tamil.
+const footerLogo = lang === 'ta' ? 'en' : 'ta';
 const year = new Date().getFullYear();
 const linkGroups = [
   {
@@ -48,7 +53,7 @@ const linkGroups = [
   <div class='wrap footer__wrap'>
     <div class='footer__grid'>
       <div class='footer__brand'>
-        <a class='footer__wordmark' href='/' aria-label='Porul.in home'><span>Porul<span class='footer__wordmark-dot'>.</span>in</span> <span class='footer__tamil' lang='ta'>பொருள்</span></a>
+        <a class='footer__wordmark' href='/' aria-label='Porul.in home'><Logo lang={footerLogo} /></a>
         <p class='footer__description'>Business support for small manufacturers. Stories and insight from the people who make things.</p>
         <p class='footer__location'>
           <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z'/><circle cx='12' cy='10' r='2.5'/></svg>
@@ -127,26 +132,11 @@ const linkGroups = [
 
 .footer__wordmark {
   display: inline-flex;
-  align-items: baseline;
-  gap: var(--label-gap);
-  font-family: var(--font-brand);
-  font-size: var(--type-wordmark);
-  line-height: var(--leading-control);
-  font-weight: var(--weight-brand);
-  letter-spacing: var(--tracking-normal);
-  color: var(--text-primary);
+  align-items: center;
+  justify-self: start;
+  min-height: var(--control-height);
+  max-width: var(--width-full);
   text-decoration-line: none;
-}
-
-.footer__wordmark-dot {
-  color: var(--accent);
-}
-
-.footer__tamil {
-  font-family: var(--font-tamil-ui);
-  font-size: var(--type-control);
-  line-height: var(--leading-control);
-  font-weight: var(--weight-regular);
 }
 
 .footer__description {

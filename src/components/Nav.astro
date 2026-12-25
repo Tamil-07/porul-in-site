@@ -1,4 +1,6 @@
 ---
+import Logo from "@/components/Logo.astro";
+const { lang = "en" } = Astro.props;
 // Native header menus stay in document flow and retain visible Tamil access.
 const normalizePath = (value: string) => value.split("?")[0].replace(/\/+$/, "") || "/";
 const currentPath = normalizePath(Astro.props.currentPath || Astro.url.pathname);
@@ -26,7 +28,7 @@ const readingLinks = [
 <header class="site-header">
   <div class="wrap site-header__bar">
     <a class="wordmark" href="/" aria-label="Porul.in home" aria-current={isActivePath("/") ? "page" : undefined}>
-      <span class="wordmark__mark">Porul<span class="wordmark__dot">.</span>in</span><span class="wordmark__tamil" lang="ta">பொருள்</span>
+      <Logo lang={lang} />
     </a>
     <nav class="nav-wide" aria-label="Primary">
       <ul class="nav-wide__list">
@@ -58,10 +60,7 @@ const readingLinks = [
 <style>
   .site-header { background: var(--surface-0); border-bottom: var(--border-width-active) solid var(--text-primary); }
   .site-header__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--label-gap); padding-block: var(--space-4); }
-  .wordmark { display: inline-flex; align-items: center; min-height: var(--control-height); flex-shrink: 0; flex-wrap: wrap; max-width: var(--width-full); gap: var(--space-3); color: var(--text-primary); text-decoration: none; }
-  .wordmark__mark { font-family: var(--font-brand); font-size: var(--type-wordmark); font-weight: var(--weight-brand); line-height: var(--leading-control); letter-spacing: var(--tracking-normal); }
-  .wordmark__dot { color: var(--accent); }
-  .wordmark__tamil { font-family: var(--font-tamil-ui); font-size: var(--type-control); font-weight: var(--weight-semibold); line-height: var(--leading-control); }
+  .wordmark { display: inline-flex; align-items: center; min-height: var(--control-height); flex-shrink: 0; max-width: var(--width-full); text-decoration: none; }
   .nav-wide { display: var(--nav-wide-display); flex: 1; min-width: var(--width-zero); justify-content: flex-end; }
   .nav-wide__list { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--label-gap); }
   .nav-wide__list, .services__list, .menu__list { margin: var(--space-0); padding: var(--space-0); list-style: none; }
