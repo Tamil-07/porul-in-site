@@ -1,5 +1,18 @@
 # Porul.in Design Foundation
 
+## Locked direction — Plain Counter, 13 November 2026
+
+The founder approved Fable's multiservice direction with expandable service briefs. This current decision supersedes older homepage priorities and the green accent below; preserve other shared system and editorial safeguards.
+
+- Hero: “Practical help for your MSME.” with one “Explore services” action. Explain all four services immediately; no default GeM enquiry.
+- Architecture: introduction + four service briefs → how work starts → practical guides → independent reporting → The Room → final service enquiry.
+- Signature interaction: native `<details>` briefs with visible service descriptions and availability boundaries; expanding reveals what to share, what you receive and service-specific links. Keep disclosure content in generated Markdown. No carousel, fake dashboard or script-dependent animation.
+- Visual system: warm paper `#F8F6F3`, ink `#1A1816`, copper `#8B462B` (hover `#713822`, subtle `#F4E9E2`). Source Sans for the bold service headline/UI, Source Serif for editorial cards, Clash reserved for the wordmark. Retain Tamil alongside the English wordmark at every width; allow wrapping with enlarged text. On compact headers the Tamil section link lives in the menu, avoiding a second header row; the Tamil wordmark remains visible.
+- Responsive: one stack on phones and tablets; introduction beside service briefs from 1024px. Three process columns from 768px. Guide rows and publication cards adapt using shared tokens. All actions and disclosure rows retain visible focus and comfortable touch targets.
+- Scope: no new photographs or decorative illustration; a typography-led design. Reuse article cards and their real dates. No loading skeleton for a static homepage; retain truthful empty content fallbacks and the existing enquiry validation, draft and disabled states.
+- Performance: preload the two above-the-fold UI font weights, retain self-hosting, add no homepage JavaScript. Measure equivalent baseline/candidate builds and report lab results separately from business outcomes.
+
+
 ## Current landing direction — approved for release, 2026-09-28
 
 This section supersedes the historical landing IA below. Benefits-first v3 is the release direction; do not reopen it as reading-first or “pending work”. Keep warm paper, ink, accessible copper, local Clash/Satoshi/Tamil fonts and precision-editorial structure. Remove grain and header blur; Tamil identity remains visible at 320px. No new decorative art, metrics or testimonials.
@@ -210,3 +223,15 @@ This is a completed local iteration, not the final expression of Porul's design.
 ## 2026-10-12 — Purposeful icons and clear link labels
 
 The founder rejected decorative diagonal arrows on links and buttons. Do not add them back. Use plain, descriptive labels; add an icon only when it helps a user understand an action, state or destination. Retain useful context such as the WhatsApp symbol, location pin and downward cues for in-page navigation. Reference screens inform layout and hierarchy, not decoration copied into Porul.
+
+## 2026-10-29 — Website service demonstrated through a working concept
+
+The founder authorised the design brief for the MSME website service. The page now uses a concise introduction followed by an interactive manufacturer website concept, with an AI-generated component illustration visibly labelled. The example preserves Porul's palette and type roles, adapts the illustration order for compact layouts, and has usable product disclosures and a local enquiry preview. Central tokens define the showcase grid, padding and image order; no second theme was added. Website enquiries start with four fields and keep optional detail in a native disclosure. Review evidence and limits are in `research/msme-websites-2026-10-29/DESIGN-RELEASE.md`. This is a local implementation, not a published release or a client case study.
+
+## 2026-10-30 — Website service studio iteration
+
+The founder rejected the previous website service landing and asked for a minimal, visually richer design comparable to technology startups. The local replacement uses larger Source Sans 3 display type, a centred introduction, a green presentation canvas with desktop/mobile preview controls, simpler scope and process sections, and a generous closing CTA. This route uses the existing palette and fonts with prefixed central composition tokens; shared navigation, the example and enquiry retain their established identities. This candidate is available for founder review. See `research/msme-websites-2026-10-30/REVIEW.md` for evidence and limits.
+
+## 2026-10-30 — Manufacturer-led B implemented
+
+After discussing alternatives and OpenCode brainstorming, the founder selected manufacturer-led direction B, confirmed engineering-only examples and authorised implementation. The landing now uses a left-aligned serif opening and an asymmetric gallery: dominant precision components and an offset sheet-metal fabrication concept. Each is a working, visibly labelled sample with a distinct product/assembly journey. Buyer-oriented native disclosures provide useful detail. Preserve the neutral/green identity and central tokens. This replaces the earlier centred studio iteration locally. Evidence: `research/msme-websites-2026-10-30/gallery-build/RELEASE.md`; no deployment performed.

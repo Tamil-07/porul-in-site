@@ -1,0 +1,118 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import WorkshopShowcase from "@/components/WorkshopShowcase.astro";
+import FabricationShowcase from "@/components/FabricationShowcase.astro";
+import { websiteService, websiteFaqs } from "@/data/websites";
+import { whatsappUrl } from "@/data/contact";
+import "@/styles/services.css";
+const enquiry = "/enquire/?service=website";
+const scope = [
+  ["A place for your work.", "Up to five agreed pages. Products, capabilities and the details your customers look for."],
+  ["Designed for real use.", "Layouts for phones and computers. Clear copy, useful images and direct contact links."],
+  ["Ready to make yours.", "Search essentials, domain connection, launch checks, source files and account handover."],
+];
+---
+<BaseLayout layout="catalog" title="Website Design & Development for MSMEs" description="Website design and development for manufacturers. Explore working precision-engineering and sheet-metal fabrication concepts, see the scope and discuss your requirements with Porul." service={websiteService} faqs={websiteFaqs} breadcrumbs={[{name:"Home",path:"/"},{name:"Website development",path:websiteService.path}]}>
+  <div class="studio-page">
+    <section class="studio-hero wrap" aria-labelledby="studio-title">
+      <div class="gallery-heading"><h1 id="studio-title">Websites that do<br />your work justice.</h1><div class="gallery-introduction"><p>Website design and development for manufacturers. Shaped around what you make, and what your customers need to see.</p><div class="studio-actions"><a class="button" href={enquiry}>Discuss your website</a><a class="studio-text-link" href="#example">Explore the concepts</a></div></div></div>
+    </section>
+
+    <section id="example" class="studio-work wrap" aria-label="Engineering website concepts">
+      <div class="work-grid">
+        <article class="work-study work-precision" aria-labelledby="precision-title">
+          <div class="study-status"><h2 id="precision-title">Precision components</h2><p>Sample website · Not client work</p></div>
+          <div class="precision-preview"><WorkshopShowcase /></div>
+          <div class="study-caption"><p>Give every part a clear place. Products, materials and processes lead to a relevant enquiry.</p><a class="studio-text-link" href="/website-development/example/">Explore the precision website</a>
+            <div class="buyer-details"><details><summary>Product detail, with context</summary><p>A part name, material and process sit together, so a buyer knows what to ask about.</p><p class="sample-excerpt">Sample: Flanges · Aluminium · Turning and drilling</p><a class="studio-text-link" href="/website-development/example/#products">Try the product details</a></details><details><summary>A more useful first enquiry</summary><p>Choosing a product carries it into the sample enquiry. The buyer can add context before reviewing the message.</p><a class="studio-text-link" href="/website-development/example/#contact">Try the enquiry preview</a></details></div>
+          </div>
+        </article>
+        <article class="work-study work-fabrication" aria-labelledby="fabrication-title">
+          <div class="study-status"><h2 id="fabrication-title">Sheet-metal fabrication</h2><p>Sample website · Not client work</p></div>
+          <FabricationShowcase />
+          <div class="study-caption"><p>Let the assembly tell the story. A project-led site for enclosures, frames and work made to a drawing.</p><a class="studio-text-link" href="/website-development/fabrication/">Explore the fabrication website</a></div>
+        </article>
+      </div>
+      <div class="gallery-thinking"><h2>Different work.<br />A different way to show it.</h2><div><p>A buyer comparing components needs useful product detail. A buyer planning a fabrication needs to understand the finished assembly and the next conversation.</p><p>We design around those decisions, from the first page to the contact link.</p><a class="studio-text-link" href={enquiry}>Let’s discuss your business</a></div></div>
+    </section>
+
+    <section id="scope" class="studio-scope wrap" aria-labelledby="scope-title">
+      <div class="section-heading"><h2 id="scope-title">Less clutter.<br />More of your business.</h2><p>A clear first website, from the first conversation to the final handover.</p></div>
+      <div class="scope-columns">{scope.map(([title,copy]) => <article><h3>{title}</h3><p>{copy}</p></article>)}</div>
+      <p class="scope-note">We organise your supplied content. Photography, translation, large catalogues, submitted forms and custom software are scoped separately.</p>
+    </section>
+
+    <section class="studio-process" aria-labelledby="process-title"><div class="wrap process-grid"><div><h2 id="process-title">A small process.<br />A considered result.</h2><p>Start with your brochure, product list or phone photos. We’ll work out what belongs on the page.</p></div><ol><li><h3>Talk it through</h3><p>Your business, your customers, your brief. Agree pages, fee, revisions and dates in writing.</p></li><li><h3>See it take shape</h3><p>Try the working design on your phone. Check the content and refine the details with us.</p></li><li><h3>Make it yours</h3><p>Approve, launch and take the handover after final payment. Your business owns its domain and hosting accounts.</p></li></ol></div></section>
+
+    <section class="studio-faq wrap" aria-labelledby="faq-title"><div><h2 id="faq-title">Good questions.</h2><p>Clear scope. Clear costs.<br />No surprises at handover.</p></div><div>{websiteFaqs.map(({question,answer})=><details><summary>{question}</summary><p>{answer}</p></details>)}</div></section>
+
+    <section class="studio-contact wrap" aria-labelledby="contact-title"><h2 id="contact-title">Your next chapter<br />starts with a hello.</h2><p>Tell us what you make. We’ll figure out the website together.</p><a class="button" href={enquiry}>Discuss your website</a><div class="contact-links"><a href={whatsappUrl("Hello Porul, I would like to discuss a website for my business.")}>Ask on WhatsApp</a><a href="mailto:hello@porul.in?subject=MSME%20website%20enquiry">Email Porul</a></div><p class="closing-note">Build fees, third-party charges and renewal costs are agreed before work. Rankings, enquiries and orders are not guaranteed. Website services and editorial coverage are independent.</p></section>
+  </div>
+</BaseLayout>
+
+<style>
+  .studio-page { font-family: var(--font-ui); }
+  .studio-page section { scroll-margin-top: var(--space-6); }
+  .studio-page h1, .studio-page h2, .studio-page h3 { font-family: var(--font-ui); font-weight: var(--weight-semibold); }
+  .studio-page h1, .studio-page h2 { letter-spacing: var(--studio-tracking); text-wrap: balance; }
+  .studio-page h2 { font-size: var(--studio-section-type); line-height: var(--studio-section-leading); margin-bottom: var(--space-5); }
+  .studio-page p { color: var(--text-secondary); }
+  .studio-hero { padding-block: var(--studio-hero-padding) var(--space-10); }
+  .gallery-heading { display: grid; grid-template-columns: var(--gallery-intro-columns); gap: var(--space-6) var(--space-12); align-items: end; }
+  .gallery-heading > * { min-width: var(--width-zero); }
+  .studio-hero h1 { font-family: var(--font-reading); font-size: var(--studio-display); line-height: var(--studio-leading); font-weight: var(--weight-regular); letter-spacing: var(--tracking-display); margin: var(--space-0); }
+  .gallery-introduction > p { font-size: var(--type-body); line-height: var(--leading-body); max-width: var(--width-form); margin-bottom: var(--space-5); }
+  .studio-actions { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); align-items: center; }
+  .studio-page .button { border-radius: var(--studio-action-radius); padding-inline: var(--space-6); }
+  .studio-text-link { display: inline-flex; align-items: center; min-height: var(--control-height); font-weight: var(--weight-semibold); text-underline-offset: var(--underline-offset); }
+  .work-grid { display: grid; grid-template-columns: var(--gallery-columns); gap: var(--space-10) var(--group-gap); align-items: start; }
+  .work-study { min-width: var(--width-zero); }
+  .work-fabrication { margin-top: var(--gallery-counterpoint-offset); }
+  .study-status { padding-block: var(--space-2) var(--space-4); }
+  .study-status h2 { font-family: var(--font-ui); font-size: var(--type-control); line-height: var(--leading-control); letter-spacing: var(--tracking-normal); margin: var(--space-0); }
+  .study-status p { font-size: var(--type-meta); line-height: var(--leading-meta); margin: var(--space-1) var(--space-0) var(--space-0); }
+  .precision-preview :global(.workshop-header), .precision-preview :global(.workshop-copy), .precision-preview :global(.workshop-foot) { padding: var(--space-5); }
+  .precision-preview :global(.workshop-hero) { grid-template-columns: var(--grid-showcase); }
+  .precision-preview :global(.workshop-copy) { padding-block: var(--space-6); }
+  .precision-preview :global(.workshop .workshop-title) { font-size: var(--gallery-preview-title); line-height: var(--gallery-preview-leading); }
+  .precision-preview :global(.workshop-image) { order: var(--showcase-image-order); }
+  .study-caption { padding-top: var(--space-4); }
+  .study-caption p { font-size: var(--type-control); line-height: var(--leading-control); margin-bottom: var(--space-2); max-width: var(--width-form); }
+  .study-caption a { font-size: var(--type-control); }
+  .buyer-details { margin-top: var(--space-4); }
+  .buyer-details details { border-top: var(--border-width) solid var(--border-strong); padding-block: var(--space-2); }
+  .buyer-details summary { min-height: var(--control-height); padding-block: var(--space-3); cursor: pointer; font-weight: var(--weight-semibold); font-size: var(--type-control); }
+  .buyer-details .sample-excerpt { font-size: var(--type-meta); color: var(--text-primary); padding: var(--space-3); background: var(--surface-2); }
+  .gallery-thinking { display: grid; grid-template-columns: var(--grid-pair); gap: var(--space-6) var(--section-gap); margin-top: var(--studio-section-space); padding-block: var(--space-10); border-block: var(--border-width) solid var(--border-strong); }
+  .gallery-thinking h2 { font-family: var(--font-reading); font-weight: var(--weight-regular); }
+  .gallery-thinking p { max-width: var(--width-form); }
+  .studio-scope { padding-block: var(--studio-section-space); }
+  .section-heading { display: grid; grid-template-columns: var(--grid-pair); gap: var(--space-5) var(--section-gap); align-items: end; margin-bottom: var(--space-10); }
+  .section-heading h2, .section-heading p { margin: var(--space-0); }
+  .section-heading p { max-width: var(--width-form); }
+  .scope-columns { display: grid; grid-template-columns: var(--studio-three-columns); gap: var(--space-8); }
+  .scope-columns article { border-top: var(--border-width) solid var(--border-strong); padding-top: var(--space-6); }
+  .scope-columns h3 { font-size: var(--type-body); line-height: var(--leading-body); margin-bottom: var(--space-3); }
+  .scope-columns p { font-size: var(--type-control); line-height: var(--leading-control); margin: var(--space-0); }
+  .scope-note { font-size: var(--type-meta); line-height: var(--leading-meta); margin-top: var(--space-8); max-width: var(--width-editorial); }
+  .studio-process { padding-block: var(--studio-section-space); background: var(--surface-2); }
+  .process-grid { display: grid; grid-template-columns: var(--grid-pair); gap: var(--section-gap); }
+  .process-grid > div p { max-width: var(--width-form); }
+  .process-grid ol { list-style: decimal; margin: var(--space-0); padding-left: var(--space-5); }
+  .process-grid li { padding-left: var(--space-4); margin-bottom: var(--space-8); }
+  .process-grid li:last-child { margin: var(--space-0); }
+  .process-grid li::marker { color: var(--accent); font-weight: var(--weight-semibold); }
+  .process-grid h3 { font-size: var(--type-body); line-height: var(--leading-body); margin-bottom: var(--space-2); }
+  .process-grid li p { margin: var(--space-0); font-size: var(--type-control); line-height: var(--leading-control); }
+  .studio-faq { display: grid; grid-template-columns: var(--grid-pair); gap: var(--section-gap); padding-block: var(--studio-section-space); }
+  .studio-faq details { border-top: var(--border-width) solid var(--border-strong); }
+  .studio-faq details:last-child { border-bottom: var(--border-width) solid var(--border-strong); }
+  .studio-faq summary { cursor: pointer; padding-block: var(--space-5); min-height: var(--control-height); font-weight: var(--weight-semibold); }
+  .studio-faq details p { padding-bottom: var(--space-5); font-size: var(--type-control); line-height: var(--leading-control); margin: var(--space-0); }
+  .studio-contact { text-align: center; padding-block: var(--space-8) var(--studio-section-space); }
+  .studio-contact h2 { font-size: var(--studio-closing-type); line-height: var(--studio-closing-leading); }
+  .studio-contact > p { max-width: var(--width-form); margin-inline: auto; }
+  .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-6); margin-block: var(--space-4) var(--space-8); }
+  .contact-links a { display: inline-flex; align-items: center; min-height: var(--control-height); text-underline-offset: var(--underline-offset); }
+  .studio-contact .closing-note { max-width: var(--width-editorial); font-size: var(--type-meta); line-height: var(--leading-meta); }
+</style>

@@ -6,7 +6,7 @@ import "@/styles/global.css";
 
 const {
   title = "Porul.in — Practical help for small manufacturers",
-  description = "GeM support, website and software enquiries, government scheme checks, and independent manufacturing stories and industry analysis from Porul.",
+  description = "Company websites, GeM support, marketing enquiries and government scheme assessments for MSMEs, with practical guides and independent reporting from Porul.",
   layout = "catalog",
   lang = "en",
   canonicalPath,
@@ -22,6 +22,7 @@ const {
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="google-site-verification" content="BmMMISX3GBF_oIpi_0oj-Sie9tiVXp5aW2sUfyF7nkQ" />
     <meta name="msvalidate.01" content="D96F25606B19FB667BB41BA372699F53" />
@@ -36,6 +37,8 @@ const {
       service={service}
       faqs={faqs}
     />
+    <link rel="preload" href="/fonts/source-sans-3-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/source-sans-3-600-latin.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Clash is reserved for the wordmark; all font assets are self-hosted. -->
     <link rel="preload" href="/fonts/clash-display-700.woff2" as="font" type="font/woff2" crossorigin />
   </head>

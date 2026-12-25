@@ -1,0 +1,118 @@
+---
+import { trades } from "@/lib/construction.mjs";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import "@/styles/tender-finder.css";
+
+const gemPortal = "https://bidplus.gem.gov.in/all-bids";
+const tnPortal = "https://tntenders.gov.in/";
+---
+<BaseLayout layout="catalog" title="Tender finder for GeM and Tamil Nadu tenders" description="Find Tamil Nadu construction projects and selected GeM bids. Check the site, project value, contractor requirements and closing date before you quote.">
+  <div class="finder wrap">
+    <header class="finder-intro">
+      <div>
+        <h1>Find a tender you can take on.</h1>
+        <p id="finder-purpose">Compare Tamil Nadu civil works by site and value.</p>
+        <svg class="site-elevation" viewBox="0 0 460 104" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+          <path d="M1 92h454M12 96h213m12 0h180M57 92V44h187v48M51 44v-5h198v5zM79 39V26h49v13M84 26v-3h40v3M57 65h187M51 65v4h198v-4M141 92V49h21v43m-11 0V49m-14 43v-4h29v4"/>
+          {Array.from({length:6},(_,i)=> <path transform={'translate('+(68+i*23+(i>2?39:0))+' 50)'} d="M0 0h13v10H0zM6 0v10M0 24h13v10H0zM6 24v10" />)}
+          <path d="M249 92h110m-95 0V36m27 56V36m27 56V36m28 56V36m-86 8h91m-91 22h91m-87-22 27 22-27 26m27-48-27 22 27 26m28-48 27 22-27 26m27-48-27 22 27 26" opacity=".55"/>
+          <g class="site-crane">
+            <path d="M363 92V23h10v69M365 23l3-20 5 20m-146 0h192v-6H227zM250 17 368 3l43 14M291 23v9m5-9v9h-5m73 0 9 9-9 9 9 9-9 9 9 9-9 9m9-54-9 9 9 9-9 9 9 9-9 9 9 9M405 23v8h12v-8m-61 69v-5h24v5"/>
+            {Array.from({length:16},(_,i)=> <path transform={'translate('+(227+12*i)+' 17)'} d="m0 6 6-6 6 6" />)}
+          </g>
+          {[29,410,433].map((x,i)=> <path transform={'translate('+x+' '+(i===1?43:55)+') scale('+(i===1?1.33:1)+')'} d="M0 37V14m0 10-6-6m6 2 6-7M0 30c-14-1-14-13-9-17C-8-3 6-5 8 11c8 10 1 18-8 19z" />)}
+        </svg>
+      </div>
+      <div class="finder-panel" hidden>
+        <div class="finder-modes" role="group" aria-label="What do you do?">
+          <button type="button" id="works-mode" aria-pressed="true" aria-controls="works-form">Construction</button>
+          <button type="button" id="trade-mode" aria-pressed="false" aria-controls="finder-form">Goods &amp; services</button>
+        </div>
+        <form id="works-form">
+          <label for="kind">What work can you take on?</label>
+          <select id="kind" name="kind">
+            {trades.map(trade => <option value={trade.id}>{trade.label}</option>)}
+          </select>
+          <div class="finder-fields">
+            <div><label for="site">Town or district</label>
+              <input id="site" name="place" maxlength="80" placeholder="Any location" />
+            </div>
+            <div><label for="ceiling">Limit (₹ lakh)</label>
+              <input id="ceiling" name="ceiling" aria-label="Maximum project value in lakh rupees" type="number" min="0.01" max="10000000" step="0.01" placeholder="Any amount" />
+            </div>
+          </div>
+          <button type="submit" class="button">Find construction tenders</button>
+          <p class="fine">Searches a dated TN Tenders index from Reclaim Chennai. Site and value filters stay in your browser.</p>
+        </form>
+        <form id="finder-form" hidden>
+          <label for="trade">What do you supply or do?</label>
+          <input id="trade" name="query" required maxlength="160" placeholder="e.g. cement, paver blocks" />
+          <details class="finder-filters"><summary id="filter-toggle">Filter by portal, work type or location</summary>
+          <div class="finder-fields">
+            <div><label for="portal">Search in</label>
+              <select id="portal" name="portal"><option value="all">Both portals</option><option value="GeM">GeM</option><option value="TN Tenders">TN Tenders</option></select>
+            </div>
+            <div><label for="scope">Type of work</label>
+              <select id="scope" name="scope"><option value="all">Any type</option><option value="supply">Supply of goods</option><option value="service">Services</option><option value="works">Works contracts</option></select>
+            </div>
+            <div><label for="place">Work location <small>(optional)</small></label>
+              <input id="place" name="place" maxlength="80" placeholder="Any location" />
+            </div>
+          </div>
+          </details>
+          <button type="submit" class="button">Find tenders</button>
+          <p class="fine">Search covers selected GeM bids and a dated TN index. Checking for updates sends keywords and work type to Reclaim Chennai.</p>
+        </form>
+      </div>
+      <noscript><p>Use the official portal links below to search by product, service or tender ID.</p></noscript>
+    </header>
+    <section id="finder-shortlist" hidden></section>
+    <div class="finder-desk">
+      <section class="finder-results" aria-labelledby="result-title" id="results" hidden>
+        <h2 tabindex="-1" id="result-title">Selected notices</h2>
+        <p id="result-status" role="status" class="finder-status"></p>
+        <p id="update-search" hidden><button type="button" class="button">Check for newer TN notices</button></p>
+        <p id="search-help" hidden><a>Ask Porul about this search</a></p>
+        <div id="notice-list"></div>
+        <button type="button" id="more-notices" class="button" hidden>Show more notices</button>
+      </section>
+      <aside class="finder-guide">
+        <section id="works-guide">
+          <h2>Before you price the work</h2>
+          <ol>
+            <li>Find the tender ID on the <a href={tnPortal}>official TN portal</a> and check for changes.</li>
+            <li>Check your contractor class, similar work certificates and the earnest money deposit (EMD).</li>
+            <li>Read the bill of quantities and site conditions. Allow for labour, materials and travel.</li>
+          </ol>
+          <p>Supplying materials only? <button type="button" id="supply-switch">Search supply orders</button></p>
+        </section>
+        <section>
+          <h2>Search the official portals</h2>
+          <p>Use a product name or a notice ID. Check the latest closing time and any changes there.</p>
+          <div id="portal-terms" hidden><p>Copy a keyword to try on either portal.</p><div id="keyword-buttons"></div><p class="fine" id="keyword-status" role="status"></p></div>
+          <a href={gemPortal}>GeM bid search</a>
+          <a href="/gem-services/">GeM support</a>
+          <a href={tnPortal}>Tamil Nadu eProcurement</a>
+        </section>
+        <section>
+          <h2>Already have a notice?</h2>
+          <p>Bring the ID and closing time from either portal to Porul for a scope review.</p>
+          <a href="/enquire/?service=bid">Discuss a GeM bid</a>
+          <a href="/enquire/?service=tn-tender">Discuss a TN tender</a>
+        </section>
+        <section id="goods-guide" hidden>
+          <h2>Before you bid</h2>
+          <ul><li>Check the specification, quantity and delivery site.</li><li>Read the experience, turnover and deposit conditions.</li><li>Open each corrigendum for changes to terms or dates.</li></ul>
+        </section>
+        <section class="fine">
+          <h2>Where notices come from</h2>
+          <p>Porul includes a selection of buyer notices. Checking for updates searches up to 100 records per keyword from the <a href="https://tenders.reclaimchennai.city/">independent TN Tenders Mirror</a>. Portal coverage is partial.</p>
+        </section>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import "@/scripts/tender-finder";
+</script>

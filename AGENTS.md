@@ -1,5 +1,12 @@
 # Porul.in Agent Instructions
 
+## Current founder-approved homepage direction — 13 November 2026
+
+Porul is a multiservice platform for MSMEs. The founder approved Fable's Plain Counter direction plus expandable service briefs and requested implementation with measured performance. This supersedes the GeM-first, benefits-first and reading-first homepage priorities below. Lead with “Practical help for your MSME.” and “Explore services”. Present company websites, GeM registration/listings, marketing by enquiry and government scheme assessment as four distinct paths. Keep practical guides, independent reporting and The Room secondary and separate from service-client evidence.
+
+Use the existing warm paper/ink identity with a restrained copper accent, self-hosted Source Sans/Source Serif and the bilingual wordmark. `src/styles/tokens.css` remains the token authority. Use native disclosures for service briefs, preserve routes and enquiry intent IDs, and never invent marketing packages, prices or outcomes. The current implementation and verification record is `research/plain-counter-2026-11-13/RELEASE.md`. Local implementation is not a deployment or evidence of increased enquiries.
+
+
 ## Current founder-approved design: 2026-10-09
 
 The founder approved the refined C / Business desk direction and asked to complete the local site. This supersedes the benefits-first and reading-first homepage priorities below. Lead priorities are GeM, website/software requirements, business-story enquiries, then government schemes. Preserve the Tamil identity and bilingual wordmark. Design will be refined again in a later iteration.

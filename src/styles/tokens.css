@@ -121,9 +121,9 @@
   /* Secondary text on surface-inverse only; reuses the approved light neutral. */
   --text-inverse-secondary: var(--border-strong);
 
-  --accent: #2C4A3E;
-  --accent-hover: #243F35;
-  --accent-subtle: #E8F0EC;
+  --accent: #8B462B;
+  --accent-hover: #713822;
+  --accent-subtle: #F4E9E2;
 
   --border: #E5E1DB;
   --border-strong: #D1CBC3;
@@ -200,6 +200,46 @@
   --grid-two: repeat(2, minmax(0, 1fr));
   --grid-four: repeat(4, minmax(0, 1fr));
   --grid-pair: var(--grid-one);
+  --grid-showcase: var(--grid-one);
+  --grid-introduction: var(--grid-one);
+  /* Plain Counter homepage: responsive roles, no additional font downloads. */
+  --home-display: clamp(2.75rem, 10.5vw, 4rem);
+  --home-leading: 1.04;
+  --home-tracking: -.035em;
+  --home-title-measure: 11ch;
+  --home-copy-measure: 40ch;
+  --home-process-columns: var(--grid-one);
+  --home-guide-columns: minmax(0, 1fr) auto;
+  --home-guide-topic-column: 1 / -1;
+  --showcase-image-order: -1;
+  --showcase-padding: var(--space-6);
+  --showcase-title: var(--type-title);
+  --showcase-leading: var(--leading-title);
+  /* Website service: studio composition within the shared visual identity. */
+  --studio-display: clamp(2rem, 10vw, 2.75rem);
+  --studio-leading: 1.08;
+  --studio-tracking: -.035em;
+  --studio-title-width: 64rem;
+  --studio-hero-padding: var(--space-12);
+  --studio-section-type: 2.25rem;
+  --studio-section-leading: 2.5rem;
+  --studio-closing-type: 2.75rem;
+  --studio-closing-leading: 3rem;
+  --studio-action-radius: 2rem;
+  --studio-canvas-radius: 1rem;
+  --studio-canvas-padding: var(--space-3);
+  --studio-preview-padding: var(--space-5);
+  --studio-section-space: var(--space-16);
+  --studio-mobile-width: 24.375rem;
+  --studio-switch-display: none;
+  --studio-three-columns: var(--grid-one);
+  --gallery-columns: var(--grid-one);
+  --gallery-intro-columns: var(--grid-one);
+  --gallery-counterpoint-offset: var(--space-0);
+  --gallery-preview-title: 2.25rem;
+  --gallery-preview-leading: 2.5rem;
+  --gallery-fabrication-title: 2.25rem;
+  --gallery-fabrication-leading: 2.375rem;
   --grid-palette: var(--grid-one);
   --nav-wide-display: none;
   --nav-compact-display: flex;
@@ -268,6 +308,26 @@
 /* CSS variables cannot be used as media-query thresholds; keep them here only. */
 @media (min-width: 48rem) {
   :root {
+    --home-display: 4.75rem;
+    --home-process-columns: repeat(3, minmax(0, 1fr));
+    --home-guide-columns: minmax(0, 1fr) minmax(0, 3fr) auto;
+    --home-guide-topic-column: auto;
+    --studio-display: 4.5rem;
+    --studio-leading: 4.5rem;
+    --studio-hero-padding: var(--space-16);
+    --studio-section-type: 3rem;
+    --studio-section-leading: 3.125rem;
+    --studio-closing-type: 4rem;
+    --studio-closing-leading: 4.25rem;
+    --studio-canvas-padding: var(--space-8);
+    --studio-preview-padding: var(--space-8);
+    --studio-section-space: var(--space-24);
+    --studio-switch-display: flex;
+    --studio-three-columns: repeat(3, minmax(0, 1fr));
+    --gallery-preview-title: 2.25rem;
+    --gallery-preview-leading: 2.5rem;
+    --gallery-fabrication-title: 2.5rem;
+    --gallery-fabrication-leading: 2.625rem;
     --page-gutter: var(--space-8);
     --section-gap: var(--space-16);
     --type-title: 3rem;
@@ -279,6 +339,9 @@
     --type-reading: 1.25rem;
     --leading-reading: 2rem;
     --grid-pair: var(--grid-two);
+    --grid-showcase: minmax(0, 1fr) minmax(0, 1.35fr);
+    --showcase-image-order: 0;
+    --showcase-padding: var(--space-8);
     --grid-palette: var(--grid-two);
     --footer-nav-columns: var(--grid-four);
     --footer-row-direction: row;
@@ -288,10 +351,19 @@
 }
 @media (min-width: 64rem) {
   :root {
+    --home-display: clamp(4rem, 6.5vw, 5.75rem);
+    --studio-display: clamp(3.25rem, 5.6vw, 5rem);
+    --studio-leading: 1.05;
+    --gallery-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    --gallery-intro-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    --gallery-counterpoint-offset: var(--space-24);
+    --studio-canvas-padding: var(--space-10);
     --page-gutter: var(--space-12);
     --grid-palette: var(--grid-four);
     --nav-wide-display: flex;
     --nav-compact-display: none;
+    --grid-introduction: minmax(0, 1.35fr) minmax(0, 1fr);
+    --showcase-padding: var(--space-10);
     --footer-columns: minmax(0, 1fr) minmax(0, 2.4fr);
   }
 }

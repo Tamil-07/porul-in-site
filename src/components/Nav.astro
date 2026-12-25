@@ -8,15 +8,16 @@ const isActivePath = (href: string) => {
   return currentPath === expected || (expected !== "/" && currentPath.startsWith(`${expected}/`));
 };
 const serviceLinks = [
+  { href: "/website-development/", label: "Company websites" },
   { href: "/gem-services/", label: "GeM support" },
-  { href: "/digital-signature-for-gem/", label: "Digital signature support" },
-  { href: "/enquire/?service=website-software", label: "Websites & software", intent: "website-software" },
-  { href: "/enquire/?service=story", label: "Business stories", intent: "story" },
+  { href: "/enquire/?service=marketing", label: "Marketing support", intent: "marketing" },
   { href: "/msme-benefits/", label: "Government schemes" },
+  { href: "/digital-signature-for-gem/", label: "Digital signature support" },
+  { href: "/enquire/?service=story", label: "Business stories", intent: "story" },
 ];
 const serviceActive = (link: typeof serviceLinks[number]) => link.intent
   ? currentPath === "/enquire" && currentService === link.intent : isActivePath(link.href);
-const servicesCurrent = serviceLinks.some(serviceActive) || (currentPath === "/enquire" && ["gem", "registration", "catalogue", "dsc", "bid", "benefits", "tn-tender"].includes(currentService || ""));
+const servicesCurrent = serviceLinks.some(serviceActive) || (currentPath === "/enquire" && ["gem", "registration", "catalogue", "dsc", "bid", "website", "website-software", "benefits", "tn-tender"].includes(currentService || ""));
 const readingLinks = [
   { href: "/stories/", label: "Stories" }, { href: "/intelligence/", label: "Intelligence" },
   { href: "/guides/", label: "Guides" }, { href: "/the-room/", label: "The Room" },
@@ -42,6 +43,7 @@ const readingLinks = [
       <summary class="menu__summary" aria-controls="primary-menu-panel">Menu <span class="menu-marker menu-marker--closed" aria-hidden="true">+</span><span class="menu-marker menu-marker--open" aria-hidden="true">−</span></summary>
       <nav class="menu__panel panel" id="primary-menu-panel" aria-label="Menu">
         <ul class="menu__list">
+          <li><a class="nav-link" href="/ta/" lang="ta" hreflang="ta" aria-current={isActivePath("/ta/") ? "page" : undefined}>தமிழ்</a></li>
           <li><details class="services" data-current={servicesCurrent || undefined}>
             <summary class="nav-link">Services <span class="menu-marker menu-marker--closed" aria-hidden="true">+</span><span class="menu-marker menu-marker--open" aria-hidden="true">−</span></summary>
             <div class="services__panel"><ul class="services__list">{serviceLinks.map(link => <li><a class="nav-link" href={link.href} aria-current={serviceActive(link) ? "page" : undefined}>{link.label}</a></li>)}</ul></div>
@@ -56,7 +58,7 @@ const readingLinks = [
 <style>
   .site-header { background: var(--surface-0); border-bottom: var(--border-width-active) solid var(--text-primary); }
   .site-header__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--label-gap); padding-block: var(--space-4); }
-  .wordmark { display: inline-flex; align-items: center; min-height: var(--control-height); flex-shrink: 0; gap: var(--space-3); color: var(--text-primary); text-decoration: none; }
+  .wordmark { display: inline-flex; align-items: center; min-height: var(--control-height); flex-shrink: 0; flex-wrap: wrap; max-width: var(--width-full); gap: var(--space-3); color: var(--text-primary); text-decoration: none; }
   .wordmark__mark { font-family: var(--font-brand); font-size: var(--type-wordmark); font-weight: var(--weight-brand); line-height: var(--leading-control); letter-spacing: var(--tracking-normal); }
   .wordmark__dot { color: var(--accent); }
   .wordmark__tamil { font-family: var(--font-tamil-ui); font-size: var(--type-control); font-weight: var(--weight-semibold); line-height: var(--leading-control); }
@@ -66,8 +68,8 @@ const readingLinks = [
   .nav-wide__list > li { min-width: var(--width-zero); max-width: var(--width-full); }
   .nav-link { display: inline-flex; align-items: center; gap: var(--label-gap); min-height: var(--control-height); max-width: var(--width-full); padding: var(--space-2); font-family: var(--font-ui); font-size: var(--type-control); font-weight: var(--weight-semibold); line-height: var(--leading-control); color: var(--text-primary); text-decoration: none; border-radius: var(--radius-control); overflow-wrap: anywhere; }
   .nav-link:hover, .nav-link[aria-current="page"], .services[data-current] > summary { color: var(--accent); }
-  .nav-tamil { margin-inline-start: auto; flex-shrink: 0; }
-  .nav-compact { display: var(--nav-compact-display); }
+  .nav-tamil { display: var(--nav-wide-display); margin-inline-start: auto; flex-shrink: 0; }
+  .nav-compact { display: var(--nav-compact-display); margin-inline-start: auto; }
   .menu { flex-direction: column; min-width: var(--width-zero); max-width: var(--width-full); }
   .menu[open] { flex-basis: var(--width-full); }
   .menu > summary { align-self: flex-end; }

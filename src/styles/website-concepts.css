@@ -1,0 +1,44 @@
+/* Shared foundations for clearly labelled engineering website concepts. */
+
+  .concept-page { padding-bottom: var(--section-gap); }
+  .concept-page section { scroll-margin-top: var(--space-6); }
+  .concept-disclosure { padding-block: var(--space-5); border-bottom: var(--border-width) solid var(--border); }
+  .concept-disclosure .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-6); }
+  .concept-disclosure p { max-width: var(--width-editorial); margin: var(--space-0); font-size: var(--type-meta); line-height: var(--leading-meta); }
+  .concept-disclosure a { display: inline-flex; align-items: center; min-height: var(--control-height); font-size: var(--type-meta); }
+  .concept-opening { padding-block: var(--group-gap); }
+  .concept-section { padding-block: var(--section-gap); }
+  .concept-grid { display: grid; grid-template-columns: var(--grid-pair); gap: var(--group-gap) var(--section-gap); }
+  .concept-grid > * { min-width: var(--width-zero); }
+  .concept-page h2 { font-family: var(--font-reading); margin-bottom: var(--space-5); text-wrap: balance; }
+  .concept-page h3 { font-size: var(--type-body); line-height: var(--leading-body); margin-bottom: var(--space-3); }
+  .concept-page p { color: var(--text-secondary); }
+  .concept-page .concept-note { font-size: var(--type-meta); line-height: var(--leading-meta); }
+  .product-list details { border-top: var(--border-width) solid var(--border-strong); }
+  .product-list details:last-child { border-bottom: var(--border-width) solid var(--border-strong); }
+  .product-list summary { padding: var(--space-5) var(--space-2); cursor: pointer; min-height: var(--control-height); }
+  .product-list summary:focus-visible { background: var(--surface-2); transition-duration: var(--motion-none); }
+  @media (hover: hover) {
+    .product-list summary:hover { background: var(--surface-2); }
+    .product-list summary:not(:focus-visible) { transition: background-color var(--motion-fast) var(--motion-ease); }
+  }
+  .product-name { font-weight: var(--weight-semibold); }
+  .product-material { margin-left: var(--space-3); font-size: var(--type-meta); color: var(--text-secondary); }
+  .product-detail { padding: var(--space-2) var(--space-2) var(--space-6); }
+  .product-detail dl { display: grid; grid-template-columns: var(--grid-two); gap: var(--space-4); margin-block: var(--space-5); }
+  .product-detail dt { font-size: var(--type-meta); line-height: var(--leading-meta); color: var(--text-secondary); }
+  .product-detail dd { font-size: var(--type-control); font-weight: var(--weight-semibold); }
+  .concept-action { display: inline-flex; align-items: center; min-height: var(--control-height); font-weight: var(--weight-semibold); }
+  .concept-capabilities { background: var(--surface-2); }
+  .capability-list { display: grid; gap: var(--space-6); }
+  .capability-list p { margin-bottom: var(--space-0); }
+  .concept-contact-panel { padding: var(--panel-padding); background: var(--surface-1); border: var(--border-width) solid var(--border-strong); }
+  #sample-form { display: grid; gap: var(--space-5); }
+  #sample-form label { display: grid; gap: var(--space-2); font-weight: var(--weight-semibold); }
+  #sample-form label span { font-size: var(--type-meta); font-weight: var(--weight-regular); }
+  #sample-form button { justify-self: start; }
+  #sample-result { margin-top: var(--space-6); padding-top: var(--space-5); border-top: var(--border-width) solid var(--border); overflow-wrap: anywhere; }
+  #sample-message { white-space: pre-wrap; }
+  .concept-porul { border-top: var(--border-width) solid var(--border); padding-top: var(--section-gap); }
+  .concept-porul .concept-grid { align-items: center; }
+  .concept-porul .button { margin-bottom: var(--space-4); }

@@ -1,0 +1,23 @@
+---
+interface Props { id: string; title: string; description: string; status?: string; }
+const { id, title, description, status } = Astro.props;
+---
+<details class="service-brief" id={id}>
+  <summary><span class="service-brief__label"><span class="service-brief__title">{title}</span><span class="service-brief__description">{description}</span>{status && <span class="service-brief__status">{status}</span>}</span><span class="service-brief__toggle" aria-hidden="true"><span class="when-closed">+</span><span class="when-open">−</span></span></summary>
+  <div class="service-brief__body"><slot /></div>
+</details>
+<style>
+.service-brief { border-bottom: var(--border-width) solid var(--border-strong); scroll-margin-top: var(--space-6); }
+summary { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); padding: var(--space-6) var(--space-2); cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary:hover, summary:active { background: var(--accent-subtle); }
+summary:active { color: var(--accent-hover); }
+.service-brief__label { display: grid; gap: var(--space-2); }
+.service-brief__title { font-size: var(--type-card); line-height: var(--leading-card); font-weight: var(--weight-semibold); }
+.service-brief__description { font-size: var(--type-body); line-height: var(--leading-body); color: var(--text-secondary); }
+.service-brief__status { font-size: var(--type-meta); line-height: var(--leading-meta); color: var(--accent); }
+.service-brief__toggle { color: var(--accent); font-size: var(--type-card); line-height: var(--leading-card); flex-shrink: 0; }
+.service-brief__body { padding: var(--space-0) var(--space-2) var(--space-6); }
+.service-brief:not([open]) .when-open, .service-brief[open] .when-closed { display: none; }
+.service-brief[open] > summary .service-brief__title { color: var(--accent); }
+</style>

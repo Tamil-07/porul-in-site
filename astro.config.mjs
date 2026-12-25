@@ -15,7 +15,7 @@ export default defineConfig({
   integrations: [sitemap({
     filter: (page) => {
       const path = new URL(page).pathname;
-      return path !== "/admin" && !path.startsWith("/admin/") && !["/404/", "/404.html"].includes(path);
+      return path !== "/admin" && !path.startsWith("/admin/") && !["/404/", "/404.html", "/website-development/example/", "/website-development/fabrication/"].includes(path);
     }
   })],
   adapter: cloudflare()

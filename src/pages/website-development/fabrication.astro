@@ -1,0 +1,35 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import FabricationShowcase from "@/components/FabricationShowcase.astro";
+import "@/styles/website-concepts.css";
+const assemblies = [
+  {name:"Enclosures",title:"A folded form, with a purpose.",description:"A sample sheet-metal enclosure with a hinged door and internal mounting plate. A real project brief would define the equipment, access, openings and finish.",facts:[['Construction','Folded sheet metal'],['Discuss first','Dimensions, cut-outs and access']],ask:"Discuss an enclosure"},
+  {name:"Support frames",title:"The structure behind the assembly.",description:"A sample welded frame made from rectangular steel sections. The drawing would define mounting points, overall dimensions and the intended load before the work is agreed.",facts:[['Construction','Welded steel sections'],['Discuss first','Mounting points and application']],ask:"Discuss a support frame"},
+];
+---
+<BaseLayout layout="catalog" title="Fabrication Website Concept — Porul.in" description="Explore a clearly labelled sheet-metal fabrication website concept by Porul, with sample assembly details, process information and an unsent enquiry preview." noindex={true} breadcrumbs={[{name:"Home",path:"/"},{name:"Website development",path:"/website-development/"},{name:"Fabrication concept",path:"/website-development/fabrication/"}]}>
+  <div class="concept-page fabrication-page">
+    <aside class="concept-disclosure"><div class="wrap"><p><strong>A website concept by Porul.</strong> Illustrative website concept. Not client work. All business details and assemblies are sample content.</p><a href="/website-development/">Back to website development</a></div></aside>
+    <div class="wrap concept-opening"><FabricationShowcase full /></div>
+    <section id="work" class="concept-section" aria-labelledby="work-title"><div class="wrap concept-grid"><div><h2 id="work-title">The assembly comes first.</h2><p>See what the finished form needs to do. Then bring together the drawing, material and details that shape the work.</p><p class="concept-note">These are sample assembly descriptions, not completed client projects or verified technical specifications.</p></div><div class="assembly-list">{assemblies.map((assembly,index)=><details name="sample-assemblies" open={index===0}><summary>{assembly.name}</summary><div class="assembly-detail"><h3>{assembly.title}</h3><p>{assembly.description}</p><dl>{assembly.facts.map(([label,value])=><div><dt>{label}</dt><dd>{value}</dd></div>)}</dl><a class="concept-action" href="#contact" data-part={assembly.name}>{assembly.ask}</a></div></details>)}</div></div></section>
+    <section id="process" class="concept-section fabrication-process" aria-labelledby="fabrication-process-title"><div class="wrap concept-grid"><div><h2 id="fabrication-process-title">Start with the drawing.<br />Work through the details.</h2><p>A fabrication website can show the questions that make the first conversation useful.</p><p class="concept-note">Illustrative process information for this concept.</p></div><ol><li><h3>Understand the application</h3><p>Drawing revision, dimensions, material, quantity and what the assembly will support or protect.</p></li><li><h3>Confirm the construction</h3><p>Bends, joints, fixing points, access and surface finish. Agree inspection requirements before making the part.</p></li><li><h3>Agree the next step</h3><p>Resolve open questions and confirm scope and delivery requirements in writing.</p></li></ol></div></section>
+    <section id="contact" class="concept-section" aria-labelledby="contact-title"><div class="wrap concept-grid"><div><h2 id="contact-title">Let’s talk about<br />your assembly.</h2><p>Choose the type of work and add a few sample details. In a real enquiry, the drawing and application would guide the discussion.</p><p class="concept-note"><strong>Demonstration only.</strong> Nothing here is sent or saved. Use sample information. No drawing upload is needed.</p></div><div class="concept-contact-panel"><form id="sample-form" hidden><label for="sample-part">Which assembly?<select id="sample-part" name="part">{assemblies.map(assembly=><option>{assembly.name}</option>)}<option>Another assembly</option></select></label><label for="sample-details">What would you like to discuss? <span>Optional</span><textarea id="sample-details" name="details" rows="3" maxlength="400" placeholder="For example, an enclosure for a new assembly"></textarea></label><button class="button" type="submit">Preview sample enquiry</button></form><noscript><p>A typical enquiry would include the drawing, material, quantity and application. This demonstration sends no messages.</p></noscript><div id="sample-result" hidden><h3 tabindex="-1" id="sample-result-title">Your sample enquiry</h3><p id="sample-message"></p><p class="concept-note">Preview only. Your website’s contact options are agreed in the brief.</p></div></div></div></section>
+    <section class="concept-porul"><div class="wrap concept-grid"><div><h2>A website shaped<br />around your work.</h2><p>Porul designs the pages and enquiry journey around your business and your customers.</p></div><div><a class="button" href="/enquire/?service=website">Discuss your website with Porul</a><p><a href="/website-development/#scope">See the website service scope</a></p></div></div></section>
+  </div>
+</BaseLayout>
+<script>import "@/scripts/concept-enquiry";</script>
+<style>
+  .assembly-list details { border-top: var(--border-width) solid var(--border-strong); }
+  .assembly-list details:last-child { border-bottom: var(--border-width) solid var(--border-strong); }
+  .assembly-list summary { min-height: var(--control-height); padding-block: var(--space-5); cursor: pointer; font-weight: var(--weight-semibold); }
+  .assembly-list summary:hover, .assembly-list summary:focus-visible { background: var(--surface-2); }
+  .assembly-detail { padding-bottom: var(--space-6); }
+  .assembly-detail dl { display: grid; grid-template-columns: var(--grid-pair); gap: var(--space-5); margin-bottom: var(--space-4); }
+  .assembly-detail dt { font-size: var(--type-meta); color: var(--text-secondary); }
+  .assembly-detail dd { font-weight: var(--weight-semibold); font-size: var(--type-control); }
+  .fabrication-process { background: var(--surface-2); }
+  .fabrication-process ol { margin-bottom: var(--space-0); }
+  .fabrication-process li { padding-left: var(--space-3); margin-bottom: var(--space-6); }
+  .fabrication-process li:last-child { margin-bottom: var(--space-0); }
+  .fabrication-process li::marker { color: var(--accent); font-weight: var(--weight-semibold); }
+</style>

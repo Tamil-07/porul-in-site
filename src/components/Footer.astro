@@ -5,11 +5,12 @@ const linkGroups = [
   {
     heading: 'Services',
     links: [
+      { label: 'Company websites', href: '/website-development/' },
       { label: 'GeM support', href: '/gem-services/' },
+      { label: 'Marketing support', href: '/enquire/?service=marketing' },
+      { label: 'Government schemes', href: '/msme-benefits/' },
       { label: 'Digital signature support', href: '/digital-signature-for-gem/' },
-      { label: 'Websites & software', href: '/enquire/?service=website-software' },
-      { label: 'Business stories', href: '/enquire/?service=story' },
-      { label: 'Government schemes', href: '/msme-benefits/' }
+      { label: 'Business stories', href: '/enquire/?service=story' }
     ]
   },
   {
@@ -78,7 +79,7 @@ const linkGroups = [
         <a class='footer__email' href='mailto:hello@porul.in'>hello@porul.in</a>
       </div>
       <div class='footer__contact-actions'>
-        <a class='button footer__whatsapp' href={whatsappUrl()} aria-label='Chat with Porul on WhatsApp'>
+        <a class='button footer__whatsapp' href={whatsappUrl()} aria-label='Chat on WhatsApp with Porul'>
           <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M20.5 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20.5l1.6-4.8a8.5 8.5 0 1 1 15.9-4.2Z'/><path d='M8.5 7.5c-.8.5-1.1 1.5-.5 2.7 1.2 2.4 2.7 3.9 5.1 5.1 1.2.6 2.2.3 2.7-.5l.7-1.1-2.8-1.4-.8.8a8.5 8.5 0 0 1-3-3l.8-.8-1.4-2.8-.8 1Z'/></svg>
           <span>Chat on WhatsApp</span>
         </a>

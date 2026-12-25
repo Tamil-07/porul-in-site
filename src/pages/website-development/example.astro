@@ -1,0 +1,40 @@
+---
+// A clearly labelled, non-indexed concept. Its demo enquiry never sends or stores data.
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import WorkshopShowcase from "@/components/WorkshopShowcase.astro";
+import "@/styles/website-concepts.css";
+const parts = [
+  { name: "Flanges", description: "A clear connection between components.", material: "Aluminium", process: "Turning and drilling", detail: "Circular flanges with a central bore and a drilled mounting pattern. Share your drawing to discuss dimensions, material and finish.", ask: "Ask about flanges" },
+  { name: "Stepped shafts", description: "A profile shaped around the assembly.", material: "Steel", process: "Turning and threading", detail: "Shafts with stepped diameters and threaded features. Start with your drawing, the required quantity and the application.", ask: "Ask about shafts" },
+  { name: "Milled blocks", description: "Defined faces, bores and mounting points.", material: "Aluminium", process: "Milling and boring", detail: "Machined blocks with bores and mounting holes for assemblies. Share the dimensions and mating-part details for review.", ask: "Ask about milled blocks" },
+];
+---
+<BaseLayout layout="catalog" title="Manufacturer Website Concept — Porul.in" description="Explore an illustrative manufacturer website designed by Porul. Sample products, capability information and an enquiry preview demonstrate the customer journey. This is not client work." noindex={true} breadcrumbs={[{name:"Home",path:"/"},{name:"Website development",path:"/website-development/"},{name:"Website concept",path:"/website-development/example/"}]}>
+  <div class="concept-page">
+    <aside class="concept-disclosure"><div class="wrap"><p><strong>A website concept by Porul.</strong> Illustrative website concept. Not client work. All workshop details are sample content.</p><a href="/website-development/">Back to website development</a></div></aside>
+    <div class="wrap concept-opening"><WorkshopShowcase full /></div>
+    <section id="products" class="concept-section" aria-labelledby="products-title"><div class="wrap concept-grid">
+      <div><h2 id="products-title">Parts for your next assembly.</h2><p>Explore the components below. Open a product to see its material and process, then tell us about the part you need.</p><p class="concept-note">Illustrative products and specifications.</p></div>
+      <div class="product-list">{parts.map((part,index) => <details name="sample-parts" open={index===0}><summary><span class="product-name">{part.name}</span>{" "}<span class="product-material">{part.material}</span></summary><div class="product-detail"><h3>{part.description}</h3><dl><div><dt>Sample material</dt><dd>{part.material}</dd></div><div><dt>Sample process</dt><dd>{part.process}</dd></div></dl><p>{part.detail}</p><a class="concept-action" href="#contact" data-part={part.name}>{part.ask}</a></div></details>)}</div>
+    </div></section>
+    <section id="capabilities" class="concept-section concept-capabilities" aria-labelledby="capabilities-title"><div class="wrap concept-grid">
+      <div><h2 id="capabilities-title">From your drawing to the next step.</h2><p>Bring the part, material and application together. A drawing review is the starting point for discussing the work.</p><p class="concept-note">Sample capability descriptions for this concept.</p></div>
+      <div class="capability-list"><article><h3>Turning</h3><p>Shafts, bushes and flanges with cylindrical profiles. Share the diameters, threads and finish required by your drawing.</p></article><article><h3>Milling</h3><p>Blocks and brackets with flat faces, pockets and holes. Include the features that locate or connect the part in your assembly.</p></article><article><h3>Drawing review</h3><p>Start with the drawing revision, material, quantity and delivery requirement. Confirm dimensions and inspection needs before agreeing the job.</p></article></div>
+    </div></section>
+    <section id="contact" class="concept-section" aria-labelledby="contact-title"><div class="wrap concept-grid">
+      <div><h2 id="contact-title">Tell us about your part.</h2><p>Choose a component and describe the work. A drawing, quantity and delivery requirement help start the conversation.</p><p class="concept-note"><strong>Demonstration only.</strong> Nothing here is sent or saved. Use sample information.</p></div>
+      <div class="concept-contact-panel">
+        <form id="sample-form" hidden>
+          <label for="sample-part">Which part?<select id="sample-part" name="part">{parts.map(part => <option>{part.name}</option>)}<option>Another component</option></select></label>
+          <label for="sample-details">What would you like to discuss? <span>Optional</span><textarea id="sample-details" name="details" rows="3" maxlength="400" placeholder="For example, a batch of parts for a new assembly"></textarea></label>
+          <button class="button" type="submit">Preview sample enquiry</button>
+        </form>
+        <noscript><p>A typical enquiry would include the component, drawing, quantity and delivery requirement. This demonstration sends no messages.</p></noscript>
+        <div id="sample-result" hidden><h3 tabindex="-1" id="sample-result-title">Your sample enquiry</h3><p id="sample-message"></p><p class="concept-note">Preview only. Your website’s contact options are agreed in the brief.</p></div>
+      </div>
+    </div></section>
+    <section class="concept-porul"><div class="wrap concept-grid"><div><h2>Now imagine your own work here.</h2><p>We’ll shape the pages, photographs and contact journey around your business.</p></div><div><a class="button" href="/enquire/?service=website">Discuss your website with Porul</a><p><a href="/website-development/#scope">See the website service scope</a></p></div></div></section>
+  </div>
+</BaseLayout>
+<script>import "@/scripts/concept-enquiry";</script>
+

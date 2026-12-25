@@ -1,0 +1,19 @@
+# Website concept illustration
+
+Asset: `src/assets/websites/workshop-components.png`.
+
+Created 29 October 2026 with the built-in `image_gen` tool. Generated from a text prompt; no third-party image was supplied. The original is retained at `/Users/tamiliniyan/.codex/generated_images/01a18850-9cbd-7210-8581-577d58113de0/exec-73789ddb-5718-491b-96b3-cf5fe611c18b.png`.
+
+This is a conceptual illustration, not a photograph of a client or evidence of any workshop's products. Both consuming pages visibly label it “AI-generated component illustration”. The example is also labelled as illustrative and not client work. Astro generates responsive WebP variants; the PNG is the source, not a direct public image URL.
+
+## Exact generation prompt
+
+Create a polished editorial product photograph-style conceptual illustration for a clearly labelled demonstration website of a small precision-machining workshop. Landscape 3:2 composition, high resolution. A sculptural arrangement of exactly three simple machined metal parts on a clean muted warm pale grey matte tabletop: foreground left a thick satin aluminium circular flange standing at a gentle angle, central bore and six evenly spaced small drilled holes; foreground right a short stepped steel shaft lying diagonally; behind, one upright small rectangular machined aluminium block with a large circular bore. Plausible workshop objects, crisp edges, visible fine concentric machining marks, understated industrial craft. Close studio still life photographed at a 35 degree elevation, medium focal length. Single broad soft daylight from upper left creates elongated natural shadows towards bottom right. Silver and graphite metal, subtle warm neutral ground, no blue neon. All three objects fully visible with generous quiet space around them. Quiet premium art direction grounded in real manufacturing, tactile and precise, strong composition. No text, labels, logos, people, tools, machinery, decorative graphics, schematic lines or screen mockup. This is an illustrative concept asset, not evidence of a real supplier's work.
+
+## Fabrication concept illustration — 30 October 2026
+
+Asset: `src/assets/websites/fabrication-assemblies.png`. Built-in `image_gen` generated this new image from text, with no reference images. Original: `/Users/tamiliniyan/.codex/generated_images/01a18850-9cbd-7210-8581-577d58113de0/exec-3e9a35ad-3d6e-4e30-ad7c-4a92f6ed05af.png`. The selected image was inspected and copied into this project. Astro creates responsive WebP variants. Visible caption: “AI-generated fabrication illustration”. The landing and full example clearly disclose sample content and no client work.
+
+Exact prompt:
+
+Use case: product-mockup. Create a premium editorial photograph-style conceptual illustration for a clearly labelled sheet-metal fabrication website demonstration, landscape 3:2. On a pale warm grey concrete studio floor, a precisely folded matte charcoal powder-coated industrial electrical enclosure, door slightly open so its sheet-metal folds and empty internal mounting plate can be seen, no electronics, is placed next to a low rectangular welded steel support frame with clean believable square tube joints. Three-quarter architectural composition from low eye level. Enclosure at right, frame crossing foreground at left. Large scale industrial assemblies, visible clean seams, restrained material texture. Natural directional daylight from upper left, soft extended shadows, steel and graphite with warm light. Thoughtful architectural product photography, tangible, composed, minimal. Entire objects visible with generous margin, strong readable silhouette at small sizes. No machined shafts, flanges or round component collection. No workers, machines, tools, lettering, labels, logos, certificates, screen UI or graphic overlays. This is illustrative sample content, not evidence of a real manufacturer's products or facilities.

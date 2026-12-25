@@ -1,0 +1,45 @@
+---
+// A reusable, responsive example opening. All links lead to the labelled concept.
+import { Image } from "astro:assets";
+import components from "@/assets/websites/workshop-components.png";
+interface Props { full?: boolean; }
+const { full = false } = Astro.props;
+const destination = "/website-development/example/";
+const Title = full ? "h1" : "h3";
+const anchor = (id: string) => `${full ? "" : destination}#${id}`;
+---
+<div class="workshop">
+  <div class="workshop-header">
+    <p class="workshop-name">The sample workshop</p>
+    <nav aria-label="Example website"><a href={anchor("products")}>Products</a><a href={anchor("capabilities")}>Capabilities</a><a href={anchor("contact")}>Contact</a></nav>
+  </div>
+  <div class="workshop-hero">
+    <div class="workshop-copy">
+      <Title class="workshop-title">Small parts.<br />A precise fit.</Title>
+      <p>Turned and milled components for the things you build.</p>
+      <a class="workshop-action" href={anchor("products")}>Explore the parts</a>
+    </div>
+    <figure class="workshop-image">
+      <Image src={components} alt="Concept illustration of a circular flange, stepped shaft and bored aluminium block." widths={[480, 768, 1200]} sizes="(min-width: 768px) 55vw, 100vw" format="webp" quality={82} loading="eager" fetchpriority="high" />
+      <figcaption>AI-generated component illustration</figcaption>
+    </figure>
+  </div>
+  <div class="workshop-foot"><span>Turned parts</span><span>Milled components</span><span>Drawing-based work</span></div>
+</div>
+<style>
+  .workshop { background: var(--surface-1); border: var(--border-width) solid var(--border-strong); }
+  .workshop-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-4) var(--showcase-padding); border-bottom: var(--border-width) solid var(--border); }
+  .workshop .workshop-name { margin: var(--space-0); color: var(--text-primary); font-size: var(--type-control); line-height: var(--leading-control); font-weight: var(--weight-semibold); }
+  .workshop nav { display: flex; flex-wrap: wrap; column-gap: var(--space-5); }
+  .workshop nav a { display: inline-flex; align-items: center; min-height: var(--control-height); font-size: var(--type-meta); line-height: var(--leading-meta); color: var(--text-primary); text-decoration: none; }
+  .workshop nav a:hover { text-decoration: underline; color: var(--accent); }
+  .workshop-hero { display: grid; grid-template-columns: var(--grid-showcase); align-items: stretch; }
+  .workshop-copy { padding: var(--showcase-padding); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+  .workshop .workshop-title { font-family: var(--font-reading); font-size: var(--showcase-title); line-height: var(--showcase-leading); letter-spacing: var(--tracking-display); font-weight: var(--weight-regular); margin: var(--space-0) var(--space-0) var(--space-5); color: var(--text-primary); }
+  .workshop-copy p { color: var(--text-secondary); margin-bottom: var(--space-5); }
+  .workshop .workshop-action { display: inline-flex; align-items: center; min-height: var(--control-height); font-weight: var(--weight-semibold); color: var(--accent); text-underline-offset: var(--underline-offset); }
+  .workshop-image { order: var(--showcase-image-order); margin: var(--space-0); display: flex; flex-direction: column; background: var(--surface-2); }
+  .workshop-image img { width: var(--width-full); aspect-ratio: var(--image-story-ratio); object-fit: cover; flex: 1; min-height: var(--width-zero); }
+  .workshop-image figcaption { color: var(--text-secondary); font-size: var(--type-meta); line-height: var(--leading-meta); padding: var(--space-2) var(--space-4); }
+  .workshop-foot { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-8); padding: var(--space-4) var(--showcase-padding); border-top: var(--border-width) solid var(--border); color: var(--text-secondary); font-size: var(--type-meta); line-height: var(--leading-meta); }
+</style>

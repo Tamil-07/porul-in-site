@@ -1,0 +1,33 @@
+---
+import { Image } from "astro:assets";
+import fabrication from "@/assets/websites/fabrication-assemblies.png";
+interface Props { full?: boolean; }
+const { full = false } = Astro.props;
+const Title = full ? "h1" : "h3";
+const anchor = (id: string) => `${full ? "" : "/website-development/fabrication/"}#${id}`;
+---
+<div class:list={["fabrication", { "fabrication-full": full }]}>
+  <div class="fabrication-header"><p>The fabrication study</p><nav aria-label="Fabrication example website"><a href={anchor("work")}>Work</a><a href={anchor("process")}>Process</a><a href={anchor("contact")}>Contact</a></nav></div>
+  <div class="fabrication-intro"><Title>From flat sheet.<br />To finished form.</Title><p>Enclosures, frames and fabricated assemblies. Shaped around the drawing.</p><a href={anchor("work")}>Explore the assemblies</a></div>
+  <figure><Image src={fabrication} alt="Concept illustration of a folded sheet-metal enclosure beside a welded support frame." widths={[480,768,1200]} sizes={full ? "(min-width: 1200px) 1152px, 100vw" : "(min-width: 1024px) 40vw, 100vw"} format="webp" quality={82} loading={full ? "eager" : "lazy"} /><figcaption>AI-generated fabrication illustration</figcaption></figure>
+</div>
+<style>
+  .fabrication { background: var(--accent); color: var(--text-inverse); }
+  .fabrication-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); padding: var(--space-4) var(--space-5); }
+  .fabrication-header p { margin: var(--space-0); font-weight: var(--weight-semibold); font-size: var(--type-control); line-height: var(--leading-control); }
+  .fabrication-header p, .fabrication-intro p { color: var(--text-inverse); }
+  .fabrication nav { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+  .fabrication a { color: var(--text-inverse); display: inline-flex; align-items: center; min-height: var(--control-height); font-size: var(--type-meta); text-underline-offset: var(--underline-offset); }
+  .fabrication nav a { text-decoration: none; }
+  .fabrication a:hover { text-decoration: underline; }
+  .fabrication a:focus-visible { outline-color: var(--text-inverse); }
+  .fabrication-intro { padding: var(--space-6) var(--space-5) var(--space-5); }
+  .fabrication h1, .fabrication h3 { font-family: var(--font-ui); color: var(--text-inverse); font-size: var(--gallery-fabrication-title); line-height: var(--gallery-fabrication-leading); font-weight: var(--weight-semibold); letter-spacing: var(--studio-tracking); margin-bottom: var(--space-4); }
+  .fabrication-intro p { max-width: var(--width-form); font-size: var(--type-control); line-height: var(--leading-control); margin-bottom: var(--space-2); }
+  .fabrication figure { margin: var(--space-0); }
+  .fabrication img { width: var(--width-full); aspect-ratio: var(--image-story-ratio); object-fit: cover; }
+  .fabrication figcaption { padding: var(--space-3) var(--space-5); font-size: var(--type-meta); line-height: var(--leading-meta); }
+  .fabrication-full .fabrication-header, .fabrication-full .fabrication-intro { padding-inline: var(--showcase-padding); }
+  .fabrication-full .fabrication-intro { padding-block: var(--space-10); }
+  .fabrication-full h1 { font-size: var(--studio-display); line-height: var(--studio-leading); }
+</style>

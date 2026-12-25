@@ -6,7 +6,7 @@ import { negotiate } from "../worker/accept.mjs";
 import { handler } from "../worker/handler.mjs";
 import { toMarkdown, walk, attr } from "../scripts/markdown.mjs";
 import { parse } from "parse5";
-import { benefitsLines, fieldState } from "../src/lib/enquiry.mjs";
+import { benefitsLines, fieldState, websiteFieldState, websiteLines } from "../src/lib/enquiry.mjs";
 
 test("Accept selection respects quality, specificity, exclusions and browser defaults", () => {
   const cases = [[null,"text/html"],["*/*","text/html"],["text/*","text/html"],["text/html","text/html"],["text/markdown","text/markdown"],["TEXT/MARKDOWN; charset=UTF-8","text/markdown"],["text/markdown;q=0.5,text/html;q=0.9","text/html"],["text/html;q=0.5,text/markdown;q=0.9","text/markdown"],["text/markdown;q=0,*/*;q=1","text/html"],["text/html;q=0,*/*;q=1","text/markdown"],["application/json",null],["text/markdown;q=0",null],["text/html;q=0,text/markdown;q=0",null],["text/markdown;q=9",null],["text/markdown;variant=unknown",null],["text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,*/*;q=0.8","text/html"],["text/*;q=1,text/markdown;q=0.1","text/html"]];
@@ -87,13 +87,13 @@ test("built release includes parity, contact trust, bounded FAQs and machine dis
     assert.ok(link[1].endsWith(".xml")||Object.values(map).includes(link[1]),link[1]);
   }
   const home=await readFile(new URL("../dist/index.html",import.meta.url),"utf8");
-  assert.match(home,/You make the product\. Bring the next step to Porul\./);
+  assert.match(home,/Practical help for your MSME\./);
   assert.doesNotMatch(home,/Your MSME.s extended back office|Tell us what.s pending|proto-bar|class="rn"/);
   const nodes=walk(parse(home));
   const json=nodes.find(n=>n.tagName==="script"&&attr(n,"type")==="application/ld+json");
   const graph=JSON.parse(json.childNodes[0].value)["@graph"];
   assert.equal(graph.find(n=>n["@type"]==="Organization").address,undefined,"Never invent an address");
-  for (const route of ["/gem-services/","/digital-signature-for-gem/","/msme-benefits/"]) {
+  for (const route of ["/gem-services/","/digital-signature-for-gem/","/msme-benefits/","/website-development/"]) {
     const html=await readFile(new URL("../dist"+route+"index.html",import.meta.url),"utf8");
     const nodes=walk(parse(html));
     const json=nodes.find(n=>n.tagName==="script"&&attr(n,"type")==="application/ld+json");
@@ -116,7 +116,7 @@ test("all generated internal links, fragments and assets resolve", async () => {
     const file=route.endsWith(".html")?route:route+"index.html";
     documents.set(route,walk(parse(await readFile(new URL("../dist"+file,import.meta.url),"utf8"))));
   }
-  const catalogRoutes=new Set(["/","/msme-benefits/","/gem-services/","/digital-signature-for-gem/","/stories/","/intelligence/","/the-room/","/sponsor/","/ta/","/404.html"]);
+  const catalogRoutes=new Set(["/gem/","/website-development/","/","/msme-benefits/","/gem-services/","/digital-signature-for-gem/","/stories/","/intelligence/","/the-room/","/sponsor/","/ta/","/404.html"]);
   for(const [route,nodes] of documents) {
     const expectedMode=["/enquire/","/contact/","/share-your-story/"].includes(route)?"form"
       :catalogRoutes.has(route)?"catalog"
@@ -166,4 +166,51 @@ test("benefits location copy is substantive, discoverable and never claims an of
     const source=await readFile(new URL(`../dist/${path}.html`,import.meta.url),"utf8");
     assert.match(source,/href="\/msme-benefits\/"/,path);
   }
+});
+
+// Switching intents must never attach a website address or location to unrelated requests.
+test("website enquiry details stay in the website intent", () => {
+  const values = {service: "website", "website-stage": "We need our first website", "website-location": "Hosur", "website-url": "  "};
+  assert.deepEqual(websiteLines(values), ["Website status: We need our first website", "Business location: Hosur"]);
+  for (const service of ["gem", "benefits", "story", "website-software", "other"]) assert.deepEqual(websiteLines({...values, service}), []);
+  assert.deepEqual(websiteLines({service: "website"}), []);
+});
+
+test("a first-website enquiry cannot retain an old website address", () => {
+  const values = {service: "website", "website-stage": "We need to replace an existing website", "website-url": "https://example.test/old-site", "website-location": "Hosur"};
+  assert.equal(websiteFieldState(values.service, values["website-stage"]).url, true);
+  assert.ok(websiteLines(values).includes("Current website: https://example.test/old-site"));
+  for (const stage of ["We need our first website", "Not sure yet", "", undefined]) {
+    assert.equal(websiteFieldState("website", stage).url, false);
+    const lines = websiteLines({...values, "website-stage": stage});
+    assert.ok(lines.includes("Business location: Hosur"));
+    assert.ok(!lines.some(line => line.includes("example.test")), "Changing status must omit the old URL, even if its value remains in memory");
+  }
+  assert.equal(websiteFieldState("website", "We need changes to an existing website").url, true);
+  assert.deepEqual(websiteFieldState("gem", "We need to replace an existing website"), {website: false, url: false});
+});
+
+test("multiservice home exposes four native briefs and preserves enquiry intent", async () => {
+  const html=await readFile(new URL("../dist/index.html",import.meta.url),"utf8");
+  const nodes=walk(parse(html));
+  const briefs=nodes.filter(n=>n.tagName==="details"&&(attr(n,"class")||"").split(" ").includes("service-brief"));
+  assert.equal(briefs.length,4);
+  for(const [id,intent] of [["website-software","website"],["gem","gem"],["marketing","marketing"],["schemes","benefits"]]) {
+    const brief=briefs.find(n=>attr(n,"id")===id); assert.ok(brief,id);
+    assert.ok(brief.childNodes.some(n=>n.tagName==="summary"),`${id}: native disclosure`);
+    assert.ok(walk(brief).some(n=>n.tagName==="a"&&attr(n,"href")===`/enquire/?service=${intent}`),`${id}: correct enquiry`);
+    const text=walk(brief).filter(n=>n.nodeName==="#text").map(n=>n.value).join(" ");
+    assert.match(text,/What to share/);assert.match(text,/What you receive/);
+  }
+  const hero=nodes.find(n=>n.tagName==="section"&&attr(n,"aria-labelledby")==="home-title");
+  const primary=walk(hero).find(n=>n.tagName==="a"&&(attr(n,"class")||"").includes("button"));
+  assert.equal(attr(primary,"href"),"#services");
+  assert.ok(nodes.some(n=>n.tagName==="a"&&attr(n,"href")==="/about/#editorial-standards"));
+  const markdown=await readFile(new URL("../dist/index.md",import.meta.url),"utf8");
+  for(const phrase of ["Company website","Marketing support","By enquiry","Government scheme assessment"]) {
+    assert.ok(markdown.includes(phrase),phrase);
+  }
+  const enquiry=await readFile(new URL("../dist/enquire/index.html",import.meta.url),"utf8");
+  const option=walk(parse(enquiry)).find(n=>n.tagName==="option"&&attr(n,"value")==="marketing");
+  assert.equal(option?.childNodes[0]?.value,"Marketing support");
 });
